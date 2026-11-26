@@ -7,7 +7,7 @@
   "baseline": {
     "provider_repository": "randogelist/workflows-paradise",
     "observed_dummy_provider_commit": "ccbb635ad27c331479e8075b837a6300ee32e2f3",
-    "runtime_provider_commit": "c4368d8fd0c27a746fdb10d6e8dc2fe6ac8c31eb",
+    "runtime_provider_commit": "410c42874f5190621c570fe61872ce01f97b6afa",
     "consumer_base_commit": null,
     "proposed_profile": "TESTBOKE_REAL_LEAN_BINARY_V1",
     "compatibility": "Implemented as an isolated real-Lean test profile. Execution requires the exact runtime provider pin and verified Netcup preflight; the DUMMY profile remains separate.",
