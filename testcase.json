@@ -54,5 +54,6 @@
     "base_commit": "cdfa27932250a825834da3076f22df88e4b3d79d",
     "result_branch": "test/case016-7ffc8c77-02dd-4e4e-bdf2-4978c7bae52d",
     "result_commit": "2eea6c63725c6a2409986a15a41615bff5effcda"
-  }
+  },
+  "test_spec": "spec/TEST01-api-flow.json"
 }

@@ -9,6 +9,13 @@ durable state, binary storage and GitHub branch publication are real operations.
 The two compiler verdicts are simulations; this test does not establish a Lean
 proof, certified binary, unconditional theorem or production `SUCCESS_SNAP`.
 
+## Test specifications
+
+- [Test 01: API flow](spec/TEST01-api-flow.md) — documents the verified dummy run; [JSON contract](spec/TEST01-api-flow.json).
+- [Test 02: lock, binary and GitHub](spec/TEST02-lock-binary-github.md) — designs real Lean artifact production, import and publication; [JSON contract](spec/TEST02-lock-binary-github.json).
+
+Test 02 is a design only. The deployed prototype and its provider pin are unchanged.
+
 ## Verified first run
 
 [Netcup run 45742102802](https://github.com/randogelist/workflows-paradise/actions/runs/45742102802) passed: 119 client checks,

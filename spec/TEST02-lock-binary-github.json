@@ -1,0 +1,309 @@
+{
+  "schema": "testboke-test-spec-v1",
+  "test_id": "TEST02",
+  "title": "Bind success_lock, compiled Lean package and GitHub publication",
+  "status": "DESIGNED_NOT_RUN",
+  "execution_enabled": false,
+  "baseline": {
+    "provider_repository": "randogelist/workflows-paradise",
+    "observed_dummy_provider_commit": "ccbb635ad27c331479e8075b837a6300ee32e2f3",
+    "runtime_provider_commit": null,
+    "consumer_base_commit": null,
+    "proposed_profile": "TESTBOKE_REAL_LEAN_BINARY_V1",
+    "compatibility": "Design only. The current DUMMY API cannot execute this profile; adopting a new exact provider implementation and policy is a prerequisite."
+  },
+  "execution": {
+    "host": "v2202607376101477840",
+    "location": "Registered Docker instance on authorized Netcup",
+    "local_lean_lake_kernel_execution": false,
+    "github_ci_compilation": false,
+    "persistent_toolchain_and_dependency_cache": true,
+    "leaner_operations": [
+      "RESET_TARGET",
+      "FEED",
+      "STATUS"
+    ],
+    "leaner_github_or_publisher_access": false,
+    "fault_injection_owner": "Trusted Netcup coordinator; isolated testcase state and test branches only",
+    "new_public_worker_routes": false,
+    "wire_contract": "Resolve an implemented profile using the existing five route names before enabling; these JSON fields are a test specification, not a live request body."
+  },
+  "target": {
+    "case_id": "CASE016",
+    "declaration": "SimpleGraph.mulCayley_compl_singleton_one",
+    "module": "Mathlib.Combinatorics.SimpleGraph.Cayley",
+    "reference_source": "fixture/Target.reference.lean",
+    "reference_source_sha256": "ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+    "fixture": "fixture/fixture.json",
+    "fixture_sha256": "6896926f2f55e8b3a97bfc5581c2f7dfcc69f4ec8c81dcb0bc4bc774fdccecbf",
+    "candidate_toolchain": "leanprover/lean4:v4.33.0",
+    "candidate_mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "expected_type_sha256": null,
+    "registered_environment_sha256": null,
+    "allowed_axioms": null,
+    "preflight": "On Netcup resolve exact compiler/image digests, complete dependency member hashes, canonical expected declaration type and explicit axiom allowlist before registration. Candidate source/toolchain pins are not observed compile results."
+  },
+  "registration": {
+    "freeze": [
+      "prompt_id",
+      "worker_instance_id",
+      "registration_id",
+      "lease_id",
+      "lease_generation",
+      "workspace_epoch",
+      "target",
+      "provider_commit",
+      "environment_sha256",
+      "dependency_lock_sha256",
+      "repository",
+      "base_commit",
+      "publication_branch",
+      "autonomy_interval_and_deadlines"
+    ],
+    "repository": "randogelist/Testboke",
+    "base_branch": "main",
+    "proposed_publication_branch": "test/binary-case016-<registration_id>",
+    "branch_policy": "Future test-profile policy: reserve an absent branch at registration; create only after verified storage. Never overwrite, rename on collision or use _unconditional.",
+    "ready_requires": "Every unresolved pin and policy is concrete, authenticated and recorded; exclusive worker and durable handlers are ready. Hashes bind identity but do not authorize requests."
+  },
+  "compiler_pair": {
+    "common_binding": [
+      "registration_id",
+      "lease_id",
+      "lease_generation",
+      "workspace_epoch",
+      "attempt_id",
+      "source_revision",
+      "source_sha256",
+      "target_type_sha256",
+      "environment_sha256",
+      "dependency_lock_sha256",
+      "worker_instance_id",
+      "container_identity"
+    ],
+    "compiler_1": "Real Lean compilation from frozen candidate bytes into a fresh owned-module output directory; load its outputs and audit the exact declaration/type and transitive axioms. This job supplies the package members.",
+    "compiler_2": "A distinct real Lean job compiles the same frozen source in a second fresh output directory inside the registered Docker instance, without reusing compiler_1 outputs; independently audits the exact target/type/axioms.",
+    "cache_policy": "Read-only verified dependency closure excludes every owned target module and all its cached outputs. Both jobs record resolved module origins and complete owned output inventories.",
+    "pass_requires": [
+      "process finished with exit_code 0",
+      "exact source/environment/fence match",
+      "registered target exists with exact type",
+      "no sorryAx or unapproved transitive axioms",
+      "owned output inventory exists and hashes match audited bytes"
+    ],
+    "status": "Return each actual exit code, audit outcome, bound receipt and at most 15 real compiler lines; a zero exit code alone is not audited PASS.",
+    "selected_output": "compiler_1 owned outputs only; record compiler_2 inventory separately. This test does not require independent builds to be byte-identical."
+  },
+  "success_lock": {
+    "predicate": "Both distinct compiler receipts are audited PASS and match the exact current common binding. The manager must snap when this predicate holds; fixture batch number or reference-source equality is not an additional runtime gate.",
+    "atomic_effects": [
+      "persist one immutable SNAPPED lock",
+      "freeze source and selected owned output member hashes",
+      "append trigger event",
+      "enqueue one durable packaging operation"
+    ],
+    "lock_payload": [
+      "common_binding",
+      "compiler_1_receipt_sha256",
+      "compiler_2_receipt_sha256",
+      "selected_output_inventory_sha256",
+      "snapped_sequence"
+    ],
+    "lock_digest": "SHA256 of canonical immutable lock payload, excluding its digest, signatures and future package/commit receipts.",
+    "after_snap": "Reject source changes and resets for this run. Storage, import or publication failure preserves the same lock with a visible pending/blocked downstream stage. Never manufacture another lock or replace frozen binaries.",
+    "durable_precondition": "Before the SNAPPED transaction, persist and flush the exact source, selected compiler_1 output bytes and inventories into manager-owned immutable durable staging; verify transfer readbacks against the audited hashes. Container loss must not require recompilation. Staging is not STORED catalog admission; unreferenced pre-lock staging can be collected separately."
+  },
+  "binary_package": {
+    "format": "Uncompressed tar of relative regular files, at most 20971520 bytes for this testcase",
+    "required_members": [
+      "source at registered module path",
+      "owned compiled .olean files and all companion files required by the pinned toolchain",
+      "dependency-lock.json",
+      "build-evidence.json",
+      "package-manifest.json",
+      "upstream license and provenance"
+    ],
+    "manifest_binding": [
+      "success_lock_sha256",
+      "common_binding",
+      "selected_output_inventory_sha256",
+      "compiler receipt digests",
+      "relative member paths, byte sizes and SHA256",
+      "classification=UNVERIFIED",
+      "certified=false",
+      "eligible_for_supply=false"
+    ],
+    "hash_rule": "The inner manifest lists every other member, excluding itself. The outer artifact record hashes the complete tar and manifest bytes. No package contains its own archive hash or future Git commit hash.",
+    "capture": "After the lock, read the immutable durable staging referenced by the lock and verify every selected member before packaging. Never recompile to produce replacement bytes. Persist the first completed package bytes and digest durably; retries reuse them.",
+    "storage": "Upload the exact tar as an immutable content-addressed UNVERIFIED object; verify byte-for-byte readback, archive digest/size and every manifest member before STORED. Record the lock-to-artifact mapping durably.",
+    "invalid_archive": "Reject missing or extra unmanifested members, duplicate paths, traversal, symlinks, size overflow or digest mismatch. Overflow blocks this test; no base64 or alternate-format workaround.",
+    "not_a_proof_binary": [
+      "Docker runtime image archive alone",
+      "JSON-only snapshot",
+      "renamed source file",
+      "DUMMY marker output"
+    ]
+  },
+  "reuse_check": {
+    "stage": "After STORED and before publication is queued",
+    "location": "Fresh compatible Netcup Docker worker",
+    "inputs": "Download only the stored tar and exact dependency lock; mount the verified dependency cache read-only and expose only packaged owned binaries to Lean's module search path.",
+    "exclude": "All original workspaces, target source directories, cached target modules and compiler_2 outputs; no network module fallback and no Lake rebuild of owned modules.",
+    "operation": "Compile a small new consumer module importing the registered module and checking the exact target declaration/type; verify resolved module origins and imported binary hashes before and after.",
+    "pass": "Real import succeeds using the stored owned .olean bytes, exact environment/dependencies and allowed axioms. Record a bound reuse receipt without modifying or rebuilding the package."
+  },
+  "github_publication": {
+    "gate": "SNAPPED lock, STORED package and matching successful reuse receipt",
+    "owner": "Persistent API publisher; no Leaner commit/push or explicit publish trigger",
+    "additions": [
+      "test-results/<registration_id>/Target.lean",
+      "test-results/<registration_id>/binary.tar",
+      "test-results/<registration_id>/manifest.json"
+    ],
+    "binary_bytes": "binary.tar is byte-for-byte the stored tar, not a Git LFS pointer, URL-only reference or re-encoded payload.",
+    "manifest": "Bind lock, artifact ID/archive SHA256/member manifest, reuse receipt, exact source, target, environment, base/provider and registration. Exclude the future Git commit/tree and the manifest's own hash.",
+    "commit": "Deterministic publisher commit with the sole parent equal to frozen base; add exactly these three files and preserve all base entries. Create the branch atomically only if absent.",
+    "readback": "Fetch the remote ref, commit, tree and exact source/archive/manifest bytes. Require byte-for-byte equality of the complete stored tar and GitHub binary.tar, matching archive digest and unpacked member hashes, parent and bindings before PUBLISHED. Any byte difference fails this test even if both copies import successfully. Once independent full-byte readbacks establish equality, the stored-copy import receipt covers the identical GitHub copy; an optional second fresh import is additional evidence only.",
+    "receipt": "Persist commit/tree, manifest blob hash, artifact and lock digests in a separate authenticated API receipt. Retries accept only the exact prior result; a conflicting branch is BLOCKED."
+  },
+  "invariants": {
+    "safety": [
+      "PUBLISHED implies matching REUSE_PASS and STORED",
+      "STORED implies matching SNAPPED lock and selected compiler output inventory",
+      "SNAPPED implies both matching audited compiler PASS receipts",
+      "one registration/attempt maps to at most one lock, selected inventory, stored package and published commit; failed attempts may have none"
+    ],
+    "liveness": "After a valid lock, durable workers eventually store, verify reuse and publish when dependencies recover within the configured deadline; permanent failure remains visible. The arrows describe provenance and eventual progress, not simultaneous state equality.",
+    "hash_chain": "compiler_1 member hashes = locked selected member hashes = stored tar member hashes = GitHub tar member hashes; stored tar digest = GitHub binary.tar digest",
+    "autonomy": "Register a 120-second no-poll interval and 600-second overall deadline before ARMED. After final FEED, the Leaner sends no STATUS for the full interval; a trusted read-only event observer may inspect progress without driving finalization. The first later STATUS must establish durable published_sequence < first post-final-FEED STATUS arrival sequence in the same ordering domain. If publication was not complete by that first arrival, autonomy is NOT_ESTABLISHED and cannot be repaired by a later poll; absent or unverifiable ordering is an obstruction.",
+    "deadline_seconds": 600,
+    "recovery_deadline_seconds": 180,
+    "no_poll_seconds": 120
+  },
+  "happy_path": [
+    "Resolve and verify all prerequisites; register the exact real-Lean test assignment and three microgoals.",
+    "Submit the twelve existing 25-line fixture patches and inspect actual compiler/audit states; retain failed candidates and hashes. Do not assume Test01's simulated eleven-FAIL pattern is a real Lean result.",
+    "Expect each intentionally faulty intermediate fixture to fail compilation or the exact target audit, leaving the lock OPEN. Record actual exits, audits and lock state. Any unexpected early audited dual PASS or snap fails this testcase and is retained; never suppress the valid runtime snap, relabel results or delay it to batch 12. The final repaired reference source must produce both audited PASS receipts.",
+    "Observe exactly one lock, automatic packaging, persistent storage and fresh binary-only consumer import.",
+    "Observe automatic new-branch publication, exact remote binary readback and API PUBLISHED receipt.",
+    "Replay final FEED and STATUS, restart services and reread history; lock, package, commit and earlier failed observations remain unchanged."
+  ],
+  "failure_matrix": [
+    {
+      "id": "F01",
+      "inject": "Only one compiler passes, or one receipt is missing/unknown",
+      "expect": "Lock OPEN; no packaging or Git branch",
+      "stage": "Before a valid compiler pair exists"
+    },
+    {
+      "id": "F02",
+      "inject": "Stale attempt, epoch, source, target type, toolchain or dependency receipt",
+      "expect": "Reject evidence; lock OPEN",
+      "stage": "Before lock acceptance"
+    },
+    {
+      "id": "F03",
+      "inject": "Lean exits zero but target is absent/wrong or uses sorryAx/unapproved axioms",
+      "expect": "Audit FAIL; lock OPEN",
+      "stage": "During target audit, before lock"
+    },
+    {
+      "id": "F04",
+      "inject": "Mutate or remove a selected binary after lock",
+      "expect": "Same lock SNAPPED; packaging BLOCKED; no STORED or Git branch",
+      "stage": "After SNAPPED, before package capture"
+    },
+    {
+      "id": "F05",
+      "inject": "Store unavailable, or API restart after lock before storage",
+      "expect": "Same durable outbox resumes; one verified object and lock mapping after recovery",
+      "stage": "After SNAPPED, before verified STORED receipt"
+    },
+    {
+      "id": "F06",
+      "inject": "Stored archive/member corrupted or replaced with another run's artifact",
+      "expect": "Readback rejected; no reuse PASS or Git publication",
+      "stage": "After object upload, before verified STORED receipt"
+    },
+    {
+      "id": "F07",
+      "inject": "Fresh worker has incompatible environment, wrong dependencies, hidden target cache or failed import",
+      "expect": "Reuse check fails; lock and stored object retained; publication blocked",
+      "stage": "During fresh import, before publication queue admission"
+    },
+    {
+      "id": "F08",
+      "inject": "Publisher unavailable or GitHub outage",
+      "expect": "Package remains STORED; same publication job retries and publishes after recovery",
+      "stage": "After reuse PASS, before successful remote push"
+    },
+    {
+      "id": "F09",
+      "inject": "Publisher crash after remote push before API acknowledgement",
+      "expect": "Recover exact existing commit/readback; acknowledge once; no extra commit or branch",
+      "stage": "After successful remote push, before API PUBLISHED acknowledgement"
+    },
+    {
+      "id": "F10",
+      "inject": "Existing or racing conflicting destination branch",
+      "expect": "BLOCKED; existing ref unchanged; no overwrite or alternate branch",
+      "stage": "After registration reserves an absent branch, before atomic publisher push"
+    },
+    {
+      "id": "F11",
+      "inject": "Return altered GitHub binary/source/manifest bytes through an isolated transport fault fixture, or make remote readback unavailable",
+      "expect": "No PUBLISHED acknowledgement; retain mismatch or pending evidence",
+      "stage": "After remote push, before API PUBLISHED acknowledgement"
+    },
+    {
+      "id": "F12",
+      "inject": "Duplicate requests, callbacks and restarts, including historical STATUS",
+      "expect": "Same lock/package/commit; no duplicate side effects or reassigned historical result",
+      "stage": "At pre-lock, post-lock and post-publication replay checkpoints"
+    },
+    {
+      "id": "F13",
+      "inject": "JSON/Docker-only artifact, missing .olean, unsafe archive or over-size package",
+      "expect": "Packaging/storage admission rejected for this test",
+      "stage": "During package construction/validation, before verified STORED receipt"
+    },
+    {
+      "id": "F14",
+      "inject": "DUMMY receipt or arbitrary authenticated client publication claim",
+      "expect": "Reject as real compiler/publication evidence; no promotion",
+      "stage": "Before accepting a compiler, package or publication receipt"
+    }
+  ],
+  "acceptance": {
+    "require": [
+      "happy path passes",
+      "every isolated negative/recovery case matches its expected result",
+      "no-poll autonomy ordering established",
+      "restart and replay preserve identities",
+      "independent remote source and binary readback matches API receipt",
+      "report includes real process evidence and artifact inventories"
+    ],
+    "report_fields": [
+      "resolved source/provider/environment pins",
+      "registration and full fence",
+      "observed per-attempt exit codes/audits/tails",
+      "compiler receipts and selected inventory",
+      "immutable lock",
+      "stored archive/manifest/member digests",
+      "fresh consumer receipt",
+      "Git ref/parent/tree/blob readbacks",
+      "publication receipt",
+      "durable event ordering",
+      "each scenario result and obstruction"
+    ],
+    "result_now": "NOT_RUN",
+    "real_lean_execution_observed": false,
+    "compiled_binary_observed": false,
+    "github_binary_publication_observed": false,
+    "certified_admission": false,
+    "eligible_for_supply": false,
+    "completion_signal": "TEST02_REAL_BINARY_E2E_PASS; not production SUCCESS_SNAP or unconditional theorem admission"
+  },
+  "scenario_isolation": "Each fault scenario uses a fresh registration and isolated state/branch; preserve the verified Test01 result and every existing branch. Crash/retry steps within one scenario reuse its same registration, lock and operation identities. Inject corrupt bytes through test transport/output fixtures or disposable scenario objects; never mutate a previously verified GitHub result or shared dependency cache.",
+  "version": "1.0.0"
+}

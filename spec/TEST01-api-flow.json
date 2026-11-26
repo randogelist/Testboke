@@ -1,0 +1,295 @@
+{
+  "schema": "testboke-test-spec-v1",
+  "test_id": "TEST01",
+  "title": "Leaner API flow with simulated compilers and automatic GitHub publication",
+  "version": "1.0.0",
+  "status": "VERIFIED_DUMMY_RUN",
+  "automatic_execution_on_spec_change": false,
+  "objective": "Verify registration, incremental submissions, two compiler observations, one success_lock, durable snapshot storage and API-owned test-branch publication.",
+  "scope": {
+    "real": [
+      "authenticated API calls",
+      "persistent state and artifact storage",
+      "host publisher",
+      "GitHub branch and file readback"
+    ],
+    "simulated": [
+      "compiler_1 verdict",
+      "compiler_2 verdict"
+    ],
+    "not_established": [
+      "Lean execution or kernel proof verification",
+      "compiled Lean binary production or publication",
+      "certified theorem supply",
+      "production SUCCESS_SNAP",
+      "completion before the first STATUS poll after final FEED"
+    ]
+  },
+  "authority": {
+    "provider_repository": "randogelist/workflows-paradise",
+    "provider_commit": "ccbb635ad27c331479e8075b837a6300ee32e2f3",
+    "patch_notes_observed_at_commit": "6695536447da4f614691662c852c2e97768672da",
+    "runtime_profile": "system-joint-dummy-api-v1",
+    "consumer_repository": "randogelist/Testboke",
+    "verified_base_commit": "cdfa27932250a825834da3076f22df88e4b3d79d",
+    "specification_paths_are_relative_to": "repository root"
+  },
+  "execution": {
+    "host": "v2202607376101477840",
+    "api_origin": "http://127.0.0.1:19436",
+    "compiler_location": "two simulated checks in the same Netcup compiler Docker service",
+    "local_work": "read, prepare, static inspection only",
+    "lean_or_lake_execution": false,
+    "coordinator": "authenticated Netcup root relay",
+    "client": "client/leaner.py",
+    "credentials": "host token files only; never source, reports or logs",
+    "preconditions": [
+      "API, compiler and persistent binary store healthy",
+      "publication policy binds exact provider commit and Testboke base",
+      "publisher is running with its separate internal credential",
+      "new registration and absent reserved output branch",
+      "persistent state and existing evidence preserved"
+    ],
+    "compiler_checks": {
+      "compiler_1": "exact expected final-fixture source hash comparison",
+      "compiler_2": "absence of deliberate fault markers",
+      "parses_lean": false
+    }
+  },
+  "inputs": {
+    "target_id": "CASE016",
+    "target_theorem": "SimpleGraph.mulCayley_compl_singleton_one",
+    "fixture": "fixture/fixture.json",
+    "fixture_sha256": "sha256:6896926f2f55e8b3a97bfc5581c2f7dfcc69f4ec8c81dcb0bc4bc774fdccecbf",
+    "reference_source": "fixture/Target.reference.lean",
+    "baseline_source_sha256": "sha256:0264519d5456ad4c1c41356f0ab07a15446179d66c2f09ef714162707f87a1f7",
+    "final_source_sha256": "sha256:ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+    "batches": 12,
+    "physical_LF_lines_per_batch": 25,
+    "batch_classes": [
+      "WRONG",
+      "CORRECT",
+      "WRONG",
+      "CORRECT",
+      "WRONG",
+      "CORRECT",
+      "WRONG",
+      "CORRECT",
+      "WRONG",
+      "CORRECT",
+      "WRONG",
+      "CORRECT"
+    ],
+    "microgoal_slots": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "expected_whole_candidate_outcomes": [
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "PASS"
+    ],
+    "interpretation": "50/50 describes patch classes, not the compiler pass rate; corrected windows leave other deliberate faults until the last repair."
+  },
+  "registration": {
+    "operation": "RESET_TARGET",
+    "mode": "DUMMY",
+    "prompt_identity": "fresh gpt-testboke-<UUID> for each run",
+    "worker_id": "netcup-dummy-compiler-pair-v1",
+    "worker_identity_limit": "fixed prototype label, not production worker attestation or exclusive lease proof",
+    "frozen_fields": [
+      "registration_id",
+      "prompt_id",
+      "worker_id",
+      "target_id",
+      "repository",
+      "base_branch",
+      "base_commit",
+      "branch",
+      "provider_commit"
+    ],
+    "binding": "SHA256 of canonical registration identity; transport authentication is separate",
+    "replay": "Same request identity and content returns the original registration."
+  },
+  "protocol": [
+    {
+      "step": 1,
+      "actor": "Leaner",
+      "action": "RESET_TARGET",
+      "expect": "DUMMY registration and immutable publication plan; no GitHub branch created"
+    },
+    {
+      "step": 2,
+      "actor": "Leaner",
+      "action": "FEED",
+      "repeat": 12,
+      "expect": "Exactly one 25-line replacement, three microgoals and expected source hash for each logical attempt"
+    },
+    {
+      "step": 3,
+      "actor": "Leaner",
+      "action": "STATUS",
+      "repeat": "after accepted attempts and while awaiting publication",
+      "expect": "Request-bound compiler_1 and compiler_2 outcomes; at most 15 tail lines each; first eleven failures remain OPEN and unpublished"
+    },
+    {
+      "step": 4,
+      "actor": "API",
+      "action": "SNAP",
+      "expect": "Both matching simulated PASS results and the registered final-fixture closure gate persist one immutable lock and one archival job atomically"
+    },
+    {
+      "step": 5,
+      "actor": "API/storage worker",
+      "action": "STORE",
+      "expect": "Persist the DUMMY JSON snapshot, verify object and manifest readback, and queue publication in the STORED transaction"
+    },
+    {
+      "step": 6,
+      "actor": "persistent publisher",
+      "action": "PUBLISH",
+      "expect": "Read the queued job and verified artifact; atomically create the absent branch; read back exact remote source, manifest, parent and tree; acknowledge PUBLISHED"
+    },
+    {
+      "step": 7,
+      "actor": "Leaner",
+      "action": "STATUS and replay",
+      "expect": "Observe PUBLISHED; replay final FEED without new work; reread an earlier failed attempt without promoting it"
+    },
+    {
+      "step": 8,
+      "actor": "external verifier",
+      "action": "read-only GitHub verification",
+      "expect": "Receipt matches the actual branch, frozen parent, two added files, source bytes and evidence digests"
+    }
+  ],
+  "success_lock": {
+    "predicate": [
+      "compiler_1.outcome == PASS",
+      "compiler_2.outcome == PASS",
+      "both results match the current attempt and source",
+      "registration, workspace_epoch and source_revision match the current candidate",
+      "registered CASE016 final-fixture gate is satisfied"
+    ],
+    "snapshot_fields": [
+      "registration_id",
+      "workspace_epoch",
+      "source_revision",
+      "source_sha256",
+      "attempt_id",
+      "compiler_results"
+    ],
+    "state_transition": "OPEN -> SNAPPED once",
+    "atomic_effects": [
+      "freeze exact candidate",
+      "persist lock",
+      "enqueue one archival operation"
+    ],
+    "invalid_evidence": [
+      "FAIL",
+      "UNKNOWN",
+      "missing result",
+      "stale source",
+      "stale attempt",
+      "inconsistent aggregate result",
+      "early dual PASS without the registered final-fixture gate"
+    ],
+    "invalid_evidence_effect": "No lock and no archival or publication job."
+  },
+  "artifacts": {
+    "stored_snapshot": {
+      "format": "JSON",
+      "classification": "DUMMY",
+      "content": "locked source and paired simulated compiler evidence",
+      "object_identity": "SHA256 of exact object bytes",
+      "artifact_identity": "SHA256 of canonical artifact manifest",
+      "is_compiled_lean_binary": false
+    },
+    "runtime_archive": {
+      "format": "Docker image archive",
+      "purpose": "deployment recovery; contains API, compiler and store images",
+      "distinct_from": "the per-registration snapshot and theorem binaries"
+    },
+    "github_files": [
+      "test-results/<registration_id>/Target.lean",
+      "test-results/<registration_id>/manifest.json"
+    ],
+    "github_has_compiled_lean_binary": false
+  },
+  "publication": {
+    "repository": "randogelist/Testboke",
+    "base_branch": "main",
+    "base_commit": "frozen at registration, never re-resolved during publication",
+    "branch": "test/case016-<registration_id>",
+    "branch_creation": "create only if absent; an existing exact deterministic commit is replay, any other value blocks",
+    "preserve": "main and all pre-existing base files",
+    "receipt_binds": [
+      "repository",
+      "branch",
+      "base_commit",
+      "commit_sha",
+      "tree_sha",
+      "source_sha256",
+      "artifact_id",
+      "readback_verified"
+    ],
+    "no_explicit_client_publish_operation": true
+  },
+  "acceptance": [
+    "Registration identity and publication plan match the frozen base/provider.",
+    "Twelve distinct accepted batches have exact 25-line payloads and three microgoals.",
+    "Observed candidate outcomes equal eleven FAILs then one PASS; missing evidence never counts as PASS.",
+    "First eleven attempts have OPEN locks, no archived snapshot and no publication.",
+    "One final lock binds both PASS results to the same registration, attempt and exact final source.",
+    "Authenticated event order in one ordering domain is lock < simulated terminal < stored artifact < queued publication < published.",
+    "Snapshot is STORED and publication is PUBLISHED with exact matching artifact/source/branch metadata.",
+    "Client uses only RESET_TARGET, FEED and STATUS, with no GitHub access or explicit publisher trigger.",
+    "Final request replay retains the original lock, artifact and publication; historical failed STATUS remains failed and unpublished.",
+    "Independent GitHub readback preserves the frozen parent and every base file, adding only source and manifest.",
+    "simulation=true, lean_executed=false, proof_verified=false, real_success_snap=false, binary_published=false and certified admission disabled."
+  ],
+  "regression_coverage": {
+    "separate_from_main_client_scenario": true,
+    "dual_compiler_gate": "11 cases / 299 checks: mixed, missing, stale and inconsistent results; early pass gate; valid pair; replay/restart",
+    "api_publication": "152 checks with isolated processes and mock publisher callbacks: authorization, outbox, storage outage/restart, retry and historical isolation",
+    "publisher": "13 checks on an isolated bare Git remote: deterministic commit, replay, recovery after push before acknowledgment, collision preservation",
+    "evidence_limit": "Mock callback and bare-remote tests are not additional actual GitHub publication runs."
+  },
+  "verified_run": {
+    "evidence": "reports/last-e2e.json",
+    "run_url": "https://github.com/randogelist/workflows-paradise/actions/runs/45742102802",
+    "registration_id": "7ffc8c77-02dd-4e4e-bdf2-4978c7bae52d",
+    "attempt_id": "752af086-02f1-46d7-a31f-b54fb1e349a8",
+    "result_branch": "test/case016-7ffc8c77-02dd-4e4e-bdf2-4978c7bae52d",
+    "result_commit": "2eea6c63725c6a2409986a15a41615bff5effcda",
+    "source_sha256": "sha256:ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+    "snapshot_artifact_id": "e2631ead8be692c1131cfdb5d0504107f407f1cf2ed149f2e262724999f517a6",
+    "snapshot_object_sha256": "b4c98ade2a1dbbc62d18e9844ebdabfaa5ba172123ade423a696005cfda8938f",
+    "snapshot_size_bytes": 7020,
+    "client_checks": 119,
+    "independent_github_readback_checks": 17,
+    "chronology": {
+      "artifact_stored_sequence": 374,
+      "ordering_domain": "f7ed3454-f917-4de7-9978-9d8c4e533ac7",
+      "publication_queued_sequence": 375,
+      "published_sequence": 389,
+      "success_lock_sequence": 372,
+      "terminal_sequence": 373
+    },
+    "result": "PASS",
+    "lean_executed": false,
+    "proof_verified": false,
+    "compiled_lean_binary_published": false
+  },
+  "failure_rule": "Retain failing candidates, receipts and logs. A transport obstruction, incomplete receipt, unexpected state or hash mismatch fails the scenario; never infer proof or publication from healthy containers or a successful HTTP submission."
+}
