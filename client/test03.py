@@ -187,6 +187,22 @@ class Worker(baseline.Leaner):
         save_json(self.state_path, self.saved)
         save_json(RUN_ROOT/'reports'/('worker-' + self.assignment['slot'] + '.json'), self.report)
 
+    def record(self, phase, request=None, response=None):
+        # The frozen Test02 recorder assumes every FEED has microgoal metadata.
+        # Record the actual wire-body hash here without adding metadata to it.
+        super().record(phase, response=response)
+        if request:
+            value = {key: request[key] for key in ['request_id', 'registration_id',
+                'source_revision', 'source_sha256', 'workspace_epoch', 'submission_index'] if key in request}
+            value['canonical_sha256'] = baseline.digest(baseline.canonical(request))
+            if 'patch' in request:
+                value['patch'] = {key: request['patch'][key] for key in
+                    ['path', 'start_line', 'line_count', 'replacement_sha256', 'expected_result_sha256']}
+            if 'microgoals' in request and isinstance(request['microgoals'], list):
+                value['microgoal_ids'] = [goal['id'] for goal in request['microgoals']
+                    if isinstance(goal, dict) and 'id' in goal]
+            self.report['transcript'][-1]['request'] = value
+
     def sync(self, phase):
         self.report.setdefault('barrier_arrivals', []).append({'phase': phase, 'arrived_at': baseline.now()})
         self.barrier.wait(timeout=180)
@@ -325,11 +341,19 @@ class Worker(baseline.Leaner):
             for batch in self.fixture['batches'][11 if self.resume_final else 0:]:
                 number = batch['sequence']
                 body = baseline.feed_body(self.saved['request_prefix'], self.fixture, self.registration, batch)
+                body.pop('microgoals', None)
                 previous = self.saved['feeds'].get(str(number))
-                self.check('feed_' + str(number) + '_stable_request', previous is None or previous.get('request') == body)
+                stored_request = previous.get('request') if isinstance(previous, dict) else None
+                self.check('feed_' + str(number) + '_stable_request', previous is None or
+                    isinstance(stored_request, dict) and
+                    {key: value for key, value in stored_request.items() if key != 'microgoals'} == body)
                 if previous is None:
                     self.saved['feeds'][str(number)] = {'request': body}
                     self.checkpoint()
+                else:
+                    # Replays retain their exact original wire body and hash,
+                    # including metadata carried by the executed frozen cohort.
+                    body = copy.deepcopy(stored_request)
                 self.sync('feed-' + str(number))
                 feed_started, submitted_at = time.monotonic(), baseline.now()
                 code, accepted = self.http('POST', '/api/v1/feed', body)

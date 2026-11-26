@@ -2,6 +2,11 @@
 
 This repository is the system project's end-to-end test consumer.
 
+- Keep three microgoals in GPT reasoning. Do not require or submit them as metadata
+  in newly created FEED requests. Preserve exact persisted request bodies on replay,
+  including any historical microgoal metadata. Frozen cohorts submitted three
+  microgoals historically; retain that evidence and their exact executed pins.
+  The current Test03 client adjustment is a candidate, not a new verified cohort.
 - Test02 baseline `TEST02-REAL-LEAN-BINARY-V1-20261126` is frozen in
   [frozen/test02-v1.json](frozen/test02-v1.json); timing evidence is in
   [reports/test02-timings.md](reports/test02-timings.md). Preserve its exact provider

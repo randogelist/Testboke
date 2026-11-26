@@ -1,5 +1,12 @@
 # Test specifications
 
+Current convention: three microgoals belong to GPT reasoning, not required API
+submission metadata. The current Test03 client candidate omits `microgoals` from
+new FEED bodies and preserves exact historical bodies on replay. The frozen
+executions submitted three microgoals historically; their specifications and
+evidence below describe those runs and are not rewritten. This candidate adjustment
+has not yet been exercised by a new cohort.
+
 | Test | Question | State |
 | --- | --- | --- |
 | [TEST01](TEST01-api-flow.md) · [JSON](TEST01-api-flow.json) | Does the Leaner/API conversation reach one lock, storage and automatic GitHub publication? | Verified with simulated compilers. |

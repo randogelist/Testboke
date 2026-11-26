@@ -4,6 +4,16 @@ End-to-end test repository for a GPT Leaner: register, submit Lean pieces,
 observe the two compiler states, and let the API publish the completed test
 result automatically.
 
+Current convention: GPT keeps its three microgoals in its own reasoning; they are
+not required submission metadata. The current Test03 client candidate omits
+`microgoals` from newly created FEED requests. Persisted requests replay their exact
+original bodies. The executed, frozen cohorts historically submitted three
+microgoals; their specifications, assignments and evidence remain unchanged.
+This client adjustment has not been executed as a new test cohort. A future run
+must adopt the compatible amended API and a fresh assignment. Its
+[isolated API contract regression](https://github.com/randogelist/workflows-paradise/blob/main/API/Docker_adapter/parallel_run/last-feed-contract.json)
+passed 129 checks; the frozen running workers retain their original API pins.
+
 The first testcase uses the deployed dummy compiler profile. API transport,
 durable state, binary storage and GitHub branch publication are real operations.
 The two compiler verdicts are simulations; this test does not establish a Lean
@@ -71,7 +81,7 @@ and STATUS. This is a DUMMY compiler run with real storage and GitHub publicatio
    [testcase.json](testcase.json), and provisions the matching publication policy.
 2. The [Leaner client](client/leaner.py) registers `CASE016`, its prompt identity,
    the Netcup worker binding and the exact Testboke base commit through the API.
-3. It sends twelve patches of 25 lines, with three microgoals per submission.
+3. The frozen Test01 contract sends twelve patches of 25 lines, with three microgoals per submission; this records the historical test format.
    Six patches are intentionally wrong; six repair those same windows. Whole
    candidate outcomes are expected to be eleven FAILs followed by one PASS.
 4. Both compiler checks must pass for the same attempt and source.
