@@ -1,0 +1,12 @@
+{
+  "schema": "test03-admission-v1",
+  "test_id": "TEST03-SIX-WORKER-SETUP",
+  "slot": "02",
+  "worker_id": "test03-worker-02",
+  "admission_branch": "Test_branches_02",
+  "provider_commit": "a61094b28387b20e820de5f6aafdf566749f81a1",
+  "assignment_source_commit": "f7a07489d1be63ad1c8b09c36b6f959345507f31",
+  "execution_enabled": false,
+  "result_branch_rule": "Test_branches_02_result_<registration_id>",
+  "scope": "Admission baseline only; no compiler result, lock or binary publication."
+}
