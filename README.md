@@ -14,7 +14,9 @@ proof, certified binary, unconditional theorem or production `SUCCESS_SNAP`.
 - [Test 01: API flow](spec/TEST01-api-flow.md) — documents the verified dummy run; [JSON contract](spec/TEST01-api-flow.json).
 - [Test 02: lock, binary and GitHub](spec/TEST02-lock-binary-github.md) — designs real Lean artifact production, import and publication; [JSON contract](spec/TEST02-lock-binary-github.json).
 
-Test 02 is a design only. The deployed prototype and its provider pin are unchanged.
+Test 02 has a separate implementation and [runtime assignment](testcase02.json).
+Its Netcup run evidence determines whether genuine compiled binary delivery passed;
+Test01 and its original provider pin remain separate.
 
 ## Verified first run
 
@@ -84,3 +86,16 @@ Static validation is available without starting a service or invoking Lean:
 ```sh
 python3 client/validate.py
 ```
+
+## Running Test02
+
+[client/test02.py](client/test02.py) uses only the isolated API on localhost19450.
+The authenticated Netcup coordinator deploys the exact provider and consumer pins,
+verifies genuine Lean compilation and negative audits, then runs the Leaner,
+fourteen explicitly scoped fault cases and live restart/history verification.
+The client stops polling for the registered 120-second interval after the final
+FEED; durable event ordering must establish autonomous publication.
+
+`--verify-history <report>` performs only read-only verification of the existing
+registration after the coordinator restarts API and delivery services.
+No local Lean execution, CI compilation or manual result-branch publication is used.

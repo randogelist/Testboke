@@ -1,8 +1,8 @@
 # Test02: success_lock, Lean binary and GitHub publication
 
-**Designed, not run.** [The JSON blueprint](TEST02-lock-binary-github.json) requires a new
-real-Lean test implementation and an exact adopted provider pin. The current DUMMY
-runtime cannot satisfy it. No deployment or provider-pin change follows from this document.
+**Implemented; Netcup verification pending.** [The JSON blueprint](TEST02-lock-binary-github.json)
+and [runtime assignment](../testcase02.json) pin the isolated real-Lean implementation.
+Prepared code does not establish a passing run or published binary.
 
 Test02 checks that the binary published on GitHub is exactly the binary produced by
 the successful registered compilation, preserved through packaging and the database.

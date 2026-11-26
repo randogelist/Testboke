@@ -2,15 +2,16 @@
   "schema": "testboke-test-spec-v1",
   "test_id": "TEST02",
   "title": "Bind success_lock, compiled Lean package and GitHub publication",
-  "status": "DESIGNED_NOT_RUN",
-  "execution_enabled": false,
+  "status": "IMPLEMENTED_NOT_RUN",
+  "execution_enabled": true,
   "baseline": {
     "provider_repository": "randogelist/workflows-paradise",
     "observed_dummy_provider_commit": "ccbb635ad27c331479e8075b837a6300ee32e2f3",
-    "runtime_provider_commit": null,
+    "runtime_provider_commit": "ddc80e9f8d5a0408c2d50bf7d1d7eed7198409e6",
     "consumer_base_commit": null,
     "proposed_profile": "TESTBOKE_REAL_LEAN_BINARY_V1",
-    "compatibility": "Design only. The current DUMMY API cannot execute this profile; adopting a new exact provider implementation and policy is a prerequisite."
+    "compatibility": "Implemented as an isolated real-Lean test profile. Execution requires the exact runtime provider pin and verified Netcup preflight; the DUMMY profile remains separate.",
+    "consumer_base_commit_binding": "Exact Testboke checkout supplied by the authenticated coordinator; retained in the runtime registration and report."
   },
   "execution": {
     "host": "v2202607376101477840",

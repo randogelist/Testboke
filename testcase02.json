@@ -1,0 +1,43 @@
+{
+  "schema": "testboke-testcase-v1",
+  "test_id": "TEST02-REAL-LEAN-LOCK-BINARY-GITHUB",
+  "status": "IMPLEMENTATION_PREPARED_NOT_RUN",
+  "execution_enabled": true,
+  "test_spec": "spec/TEST02-lock-binary-github.json",
+  "provider_repository": "randogelist/workflows-paradise",
+  "provider_commit": "ddc80e9f8d5a0408c2d50bf7d1d7eed7198409e6",
+  "profile": "testboke-real-lean-binary-v1",
+  "mode": "REAL_LEAN_TEST",
+  "execution_host": "v2202607376101477840",
+  "api_origin": "http://127.0.0.1:19450",
+  "target_id": "CASE016",
+  "target_theorem": "SimpleGraph.mulCayley_compl_singleton_one",
+  "fixture": "fixture/fixture.json",
+  "fixture_sha256": "6896926f2f55e8b3a97bfc5581c2f7dfcc69f4ec8c81dcb0bc4bc774fdccecbf",
+  "reference_source": "fixture/Target.reference.lean",
+  "reference_source_sha256": "ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+  "batches": 12,
+  "lines_per_batch": 25,
+  "wrong_batches": 6,
+  "correct_batches": 6,
+  "autonomy": {
+    "no_poll_seconds": 120,
+    "deadline_seconds": 600,
+    "recovery_deadline_seconds": 180
+  },
+  "publication": {
+    "repository": "randogelist/Testboke",
+    "base_branch": "main",
+    "branch_rule": "test/binary-case016-<registration_id>",
+    "automatic": true
+  },
+  "public_worker_operations": [
+    "RESET_TARGET",
+    "FEED",
+    "STATUS"
+  ],
+  "client_github_access": false,
+  "simulation": false,
+  "certified_admission": false,
+  "eligible_for_supply": false
+}

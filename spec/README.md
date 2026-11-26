@@ -3,11 +3,11 @@
 | Test | Question | State |
 | --- | --- | --- |
 | [TEST01](TEST01-api-flow.md) · [JSON](TEST01-api-flow.json) | Does the Leaner/API conversation reach one lock, storage and automatic GitHub publication? | Verified with simulated compilers. |
-| [TEST02](TEST02-lock-binary-github.md) · [JSON](TEST02-lock-binary-github.json) | Does the locked, genuinely compiled Lean artifact survive storage, fresh import and GitHub publication with exactly the same bytes? | Designed; not implemented or run. |
+| [TEST02](TEST02-lock-binary-github.md) · [JSON](TEST02-lock-binary-github.json) | Does the locked, genuinely compiled Lean artifact survive storage, fresh import and GitHub publication with exactly the same bytes? | Implemented; Netcup run pending. |
 
 Test 01 records the existing prototype and its evidence. Test 02 specifies the
-next integration test; it does not change the deployed runtime, adopt a new
-provider pin, register a worker or create a result branch.
+real Lean integration test. Its separate runtime assignment adopts an exact provider
+pin; actual Netcup reports establish deployment and test results.
 
 `success_lock ↔ binary ↔ GitHub` means a verified identity chain across asynchronous
 stages. The publication receipt identifies the stored package; its manifest
