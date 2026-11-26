@@ -14,6 +14,7 @@ proof, certified binary, unconditional theorem or production `SUCCESS_SNAP`.
 - [Test 01: API flow](spec/TEST01-api-flow.md) — documents the verified dummy run; [JSON contract](spec/TEST01-api-flow.json).
 - [Test 02: lock, binary and GitHub](spec/TEST02-lock-binary-github.md) — verified real Lean artifact production, import and publication; [JSON contract](spec/TEST02-lock-binary-github.json).
 - [Test 03: six-worker setup](spec/TEST03-six-worker-setup.md) — `SETUP_READY`; six ARMED workers, 136 passing setup checks; [JSON contract](spec/TEST03-six-worker-setup.json).
+- [Test 03: concurrent execution](spec/TEST03-six-worker-execution.md) — frozen PASS; six real binary deliveries and 1,337 checks; [timings](reports/test03-timings.md).
 
 Test 02 has a separate implementation and [runtime assignment](testcase02.json).
 Its [retained Netcup report](reports/test02-last-e2e.json) records a passing genuine
@@ -157,6 +158,27 @@ used provider `a61094b28387b20e820de5f6aafdf566749f81a1` and consumer
 `1edc3b1ce725565dbfbd9fadb22eeb01c8ae454e`. All six admission refs were read back;
 the reserved future result refs were not created.
 
-## Test03 concurrent execution candidate
+## Test03 concurrent execution — frozen PASS
 
-The [execution assignment](testcase03-execution.json) and [execution specification](spec/TEST03-six-worker-execution.md) prepare six concurrent real Lean workflows, followed by automatic serialized binary delivery. Status: **PREPARED_NOT_RUN** until matching Netcup receipts exist. The earlier setup evidence and frozen Test02 remain retained.
+The [retained execution report](reports/test03-execution.json) records six completed
+real Lean workflows and **1,337 passing checks**. Each worker submitted twelve
+25-line batches, observed eleven FAILs followed by an audited dual PASS, and
+automatically published its verified stored binary package. The six final compiler 1
+processes overlapped for **1.887 seconds** on the same Netcup clock.
+
+The run took **406.067199 seconds**, including the mandatory 360-second interval
+without polling. All six publications completed before their first later STATUS.
+The [timing report](reports/test03-timings.md) separates actual compiler durations
+from queue-inclusive storage, reuse and publication times. Six archives total
+112,189,440 bytes and remain UNVERIFIED, without certified admission or supply.
+The authenticated publisher verified database/Git byte equality; the separate
+coordinator GitHub readback passed [358 independent checks](reports/test03-github-readback.json).
+
+[Frozen baseline TEST03-SIX-WORKER-BINARY-V1-20261126](frozen/test03-execution-v1.json)
+pins provider `5cb295ab4a32e0bab7da32e9020994b3afb31dbd`, executed consumer
+`c73ac5a339d0cae49635eadad7cc52ac0bdd6ad4`, and all six result commits and archive
+hashes. The current [execution assignment](testcase03-execution.json) is disabled.
+Future execution uses a fresh run identity/root and a newly pinned assignment;
+behavior changes receive a new baseline version. This freezes versioned pins,
+without creating a server disk snapshot or administrative branch protection.
+The earlier setup evidence and frozen Test02 remain retained.

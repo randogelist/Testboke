@@ -2,14 +2,14 @@
   "schema": "testboke-test-spec-v1",
   "test_id": "TEST03-EXECUTION",
   "version": "1.0.0",
-  "status": "PREPARED_NOT_RUN",
+  "status": "PASS",
   "title": "Six concurrent real Lean workflows with binary publication",
   "profile": "TEST03_PARALLEL_EXECUTION_V1",
   "run_id": "TEST03-RUN-20261126-01",
   "assignment": "../testcase03-execution.json",
-  "execution_enabled": true,
+  "execution_enabled": false,
   "execution_host": "v2202607376101477840",
-  "provider_commit": null,
+  "provider_commit": "5cb295ab4a32e0bab7da32e9020994b3afb31dbd",
   "workers": [
     {
       "slot": "01",
@@ -142,5 +142,107 @@
     "github_ci_compilation": false,
     "frozen_test02_modified": false,
     "setup_assignment_modified": false
+  },
+  "executed_consumer_commit": "c73ac5a339d0cae49635eadad7cc52ac0bdd6ad4",
+  "baseline": {
+    "id": "TEST03-SIX-WORKER-BINARY-V1-20261126",
+    "state": "FROZEN",
+    "manifest": "../frozen/test03-execution-v1.json"
+  },
+  "last_execution": {
+    "status": "PASS",
+    "report": "../reports/test03-execution.json",
+    "timings": "../reports/test03-timings.md",
+    "run_id": "TEST03-RUN-20261126-01",
+    "provider_commit": "5cb295ab4a32e0bab7da32e9020994b3afb31dbd",
+    "executed_consumer_commit": "c73ac5a339d0cae49635eadad7cc52ac0bdd6ad4",
+    "execution_run": "https://github.com/randogelist/workflows-paradise/actions/runs/45759086598",
+    "coordinator_checks_passed": 11,
+    "worker_checks_passed": 1326,
+    "total_checks_passed": 1337,
+    "worker_count": 6,
+    "feeds": 72,
+    "failures": 66,
+    "final_passes": 6,
+    "elapsed_seconds": 406.067199,
+    "all_six_compilers_overlap_seconds": 1.887,
+    "autonomy_all_established": true,
+    "publisher_readback_verified": true,
+    "independent_github_readback": "PASS",
+    "classification": "UNVERIFIED",
+    "certified_admission": false,
+    "eligible_for_supply": false,
+    "results": [
+      {
+        "slot": "01",
+        "registration_id": "cdb37cf8-8067-4ffe-8082-39215b55b30a",
+        "artifact_id": "722a390484048c74b6e1da14ee299cfc84cb1f7976d4c1bc4fdecae0d2efe220",
+        "archive_sha256": "sha256:ffe63367b6dabfc9839ab841c474164e2e8535d9e73f17b21ee3ac3b3461b1d2",
+        "size_bytes": 18698240,
+        "result_branch": "Test_branches_01_result_cdb37cf8-8067-4ffe-8082-39215b55b30a",
+        "result_commit": "d5b366e66d4d13ad225f97c14aa2f3435919eed5",
+        "result_url": "https://github.com/randogelist/Testboke/commit/d5b366e66d4d13ad225f97c14aa2f3435919eed5"
+      },
+      {
+        "slot": "02",
+        "registration_id": "0500af60-a131-477e-960a-4c89f1af0493",
+        "artifact_id": "1a9716502508675844de840a4ceaaa8088b52ecd6e3c1d5e4b6d8f3f2cb67acb",
+        "archive_sha256": "sha256:8c6fbf4cd946cf88f3b602b984ccf41f0e5d0633a8d13011458658ed9c723e99",
+        "size_bytes": 18698240,
+        "result_branch": "Test_branches_02_result_0500af60-a131-477e-960a-4c89f1af0493",
+        "result_commit": "24e9bf5154dfcbc103e1ab69e92a70b06570f4a4",
+        "result_url": "https://github.com/randogelist/Testboke/commit/24e9bf5154dfcbc103e1ab69e92a70b06570f4a4"
+      },
+      {
+        "slot": "03",
+        "registration_id": "1c28eb0c-6e44-4435-9002-7f1a49d103d8",
+        "artifact_id": "37aba5d0f89ab6f5d993348f69e6750367c4e92fa50d69bb534c234354aeadb8",
+        "archive_sha256": "sha256:3cf9f5c490b46b571da1c9cea958dfd786fd8e40680f95d50a898f48a1387a99",
+        "size_bytes": 18698240,
+        "result_branch": "Test_branches_03_result_1c28eb0c-6e44-4435-9002-7f1a49d103d8",
+        "result_commit": "27cb747208574bb5d75d1af42c5d389c3959db8b",
+        "result_url": "https://github.com/randogelist/Testboke/commit/27cb747208574bb5d75d1af42c5d389c3959db8b"
+      },
+      {
+        "slot": "04",
+        "registration_id": "010ffb08-27fb-4442-9626-458fe97a49e9",
+        "artifact_id": "fd0dfc376ffe77d54f2f43bd9ef6a5f785f47bc22edefbe2156587897daa0935",
+        "archive_sha256": "sha256:bfcc341ee566c03a031259bf8bb1cffc727011821918e7be0bb4a1ee2f439046",
+        "size_bytes": 18698240,
+        "result_branch": "Test_branches_04_result_010ffb08-27fb-4442-9626-458fe97a49e9",
+        "result_commit": "1f4d95629a47fa30e11b1e4a6dc829c7a447a0f8",
+        "result_url": "https://github.com/randogelist/Testboke/commit/1f4d95629a47fa30e11b1e4a6dc829c7a447a0f8"
+      },
+      {
+        "slot": "05",
+        "registration_id": "12d4412a-17f8-4789-925f-b73c9495a7f7",
+        "artifact_id": "4361a6342b77e7a257a61e8878d9a35866037e799ace1f6847cb30a3bee5d509",
+        "archive_sha256": "sha256:268c917b512544e213c4adaa33d8ea01c068baa23b7021eb578fbe09cee07c93",
+        "size_bytes": 18698240,
+        "result_branch": "Test_branches_05_result_12d4412a-17f8-4789-925f-b73c9495a7f7",
+        "result_commit": "f037b15baa45f228b503330598b7e29876def0fe",
+        "result_url": "https://github.com/randogelist/Testboke/commit/f037b15baa45f228b503330598b7e29876def0fe"
+      },
+      {
+        "slot": "06",
+        "registration_id": "a2ee7f97-0cea-4a95-98a2-72fa6f145762",
+        "artifact_id": "deda7c04a74a28aae418175645a15da7ffa4d53a9fd7ff13c452c589cf1aeec6",
+        "archive_sha256": "sha256:83a93fcff3bd0439a045844e0d614d4ae5aea66152a21c4e73637b85a63db9dd",
+        "size_bytes": 18698240,
+        "result_branch": "Test_branches_06_result_a2ee7f97-0cea-4a95-98a2-72fa6f145762",
+        "result_commit": "e2571104d0ea85436a2148f59fda091ce048d484",
+        "result_url": "https://github.com/randogelist/Testboke/commit/e2571104d0ea85436a2148f59fda091ce048d484"
+      }
+    ],
+    "independent_github_checks": 358,
+    "independent_github_report": "../reports/test03-github-readback.json"
+  },
+  "resource_policy": {
+    "compile_heap_limit_mib": 1024,
+    "audit_heap_limit_mib": 4096,
+    "audit_serialized": true,
+    "finalization_serialized": true,
+    "parent_memory_limit_bytes": 12884901888,
+    "scope": "Concurrent source compilation with separate serialized kernel-audit and full-finalization lanes."
   }
 }

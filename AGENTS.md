@@ -48,8 +48,15 @@ This repository is the system project's end-to-end test consumer.
   or authorization headers.
 
 - The separately authorized Test03 execution stage uses `TEST03_PARALLEL_EXECUTION_V1`
-  and `testcase03-execution.json`. It creates fresh run-scoped registrations and
-  sends twelve 25-line batches to each of six workers. Preserve setup receipts and
+  and `testcase03-execution.json`. Its recorded PASS is frozen as
+  [TEST03-SIX-WORKER-BINARY-V1-20261126](frozen/test03-execution-v1.json), with
+  [execution evidence](reports/test03-execution.json) and
+  [timings](reports/test03-timings.md). Preserve runtime provider
+  `5cb295ab4a32e0bab7da32e9020994b3afb31dbd` and executed consumer
+  `c73ac5a339d0cae49635eadad7cc52ac0bdd6ad4` separately from later documentation heads.
+  The current assignment disables execution. Future execution uses a fresh run
+  identity/root and a newly pinned assignment; behavioral changes require a new
+  baseline version. Never overwrite the six published results. Preserve setup receipts and
   frozen Test02. Require actual six-process timing overlap and all six verified
   lock, stored binary, fresh import and Git publication chains before PASS.
   The execution client uses a registered 360-second no-poll interval; internal

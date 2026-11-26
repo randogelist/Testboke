@@ -1,0 +1,1020 @@
+{
+  "schema": "test03-frozen-execution-v1",
+  "baseline_id": "TEST03-SIX-WORKER-BINARY-V1-20261126",
+  "status": "FROZEN_PASS",
+  "run_id": "TEST03-RUN-20261126-01",
+  "scope": "Versioned exact source, environment, assignment and result pins from authenticated Netcup execution evidence. This is not administrative GitHub branch protection or a server disk snapshot.",
+  "change_policy": "Preserve the executed cohort, source pins and six published results. Future execution uses a fresh run identity/root and a newly pinned assignment; behavioral changes require a new baseline version. Current execution assignment is disabled; never overwrite this cohort or its results.",
+  "sources": {
+    "provider": {
+      "repository": "randogelist/workflows-paradise",
+      "commit": "5cb295ab4a32e0bab7da32e9020994b3afb31dbd"
+    },
+    "consumer": {
+      "repository": "randogelist/Testboke",
+      "executed_assignment_commit": "c73ac5a339d0cae49635eadad7cc52ac0bdd6ad4"
+    },
+    "dispatch": {
+      "commit": "978c444233d23afafd60872a8c2d75bd162bd111",
+      "workflow_run": 45759086598
+    }
+  },
+  "environment": {
+    "host": "v2202607376101477840",
+    "execution": "AUTHORIZED_NETCUP_DOCKER_ONLY",
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "dependency_lock_sha256": "sha256:6b397864209bfc0385b41f14f3f2ceca7df7be7bc9efda672c1adce205b0175b",
+    "target_type_sha256": "sha256:59dc703911dc46825324a6eaba4b1b7818ba52753f3a20de24b29c4a3560f802",
+    "api_image": "sha256:7589d4e19fd8df1bd3ed6d191d9ae4ed4971982e5fb45f8b093cdf3128147f78",
+    "compiler_image": "sha256:1369ab7b04b3bccf0c7d80432fe900073b7f20fac0a639211f3227bbcc31c6d0",
+    "parent_memory_limit_bytes": 12884901888,
+    "compile_heap_limit_mib": 1024,
+    "audit_heap_limit_mib": 4096,
+    "audit_serialized": true,
+    "finalization_serialized": true,
+    "binary_store_origin": "http://127.0.0.1:19437"
+  },
+  "validation": {
+    "netcup_e2e": "PASS",
+    "publisher_remote_readback": "PASS",
+    "independent_github_readback": "PASS",
+    "independent_readback_note": "Independent GitHub refs, admission refs, parents, tree chains, modes, diffs, source/manifest bytes and receipt digests passed 358 checks. Archive SHA256 is supported by authenticated Netcup full-byte readback; no independent archive download.",
+    "coordinator_checks": 11,
+    "worker_checks": 1326,
+    "total_checks": 1337,
+    "worker_count": 6,
+    "feeds": 72,
+    "observed_failures": 66,
+    "observed_final_passes": 6,
+    "fault_suite_repeated": false,
+    "e2e_elapsed_seconds": 406.067199,
+    "intentional_no_poll_seconds": 360,
+    "concurrency": {
+      "all_six_overlap": true,
+      "compiler_id": "compiler_1",
+      "compiler_intervals": [
+        {
+          "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+          "compile_timing": {
+            "clock_domain": "authorized-netcup-host-monotonic",
+            "elapsed_ms": 1929,
+            "finished_at_utc": "2026-11-26T05:04:27.722832+00:00",
+            "finished_monotonic_ms": 3423025636,
+            "process_id": 891,
+            "started_at_utc": "2026-11-26T05:04:25.793896+00:00",
+            "started_monotonic_ms": 3423023707
+          },
+          "job_id": "37e247e3-b484-46de-9387-55e99440149e",
+          "receipt_sha256": "sha256:eea4244643257bf9e0663b73e2de953e50848261cf0fcdc8a7107aba07ee62df",
+          "slot": "01"
+        },
+        {
+          "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+          "compile_timing": {
+            "clock_domain": "authorized-netcup-host-monotonic",
+            "elapsed_ms": 2100,
+            "finished_at_utc": "2026-11-26T05:04:27.892988+00:00",
+            "finished_monotonic_ms": 3423025806,
+            "process_id": 790,
+            "started_at_utc": "2026-11-26T05:04:25.793620+00:00",
+            "started_monotonic_ms": 3423023706
+          },
+          "job_id": "44dbfc62-2229-4349-b4a6-7810e113a03c",
+          "receipt_sha256": "sha256:af51abf0700e4096aed3efc3a069d634d30a9b36cc3e5f37f03ee63e85c9aca5",
+          "slot": "02"
+        },
+        {
+          "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+          "compile_timing": {
+            "clock_domain": "authorized-netcup-host-monotonic",
+            "elapsed_ms": 1890,
+            "finished_at_utc": "2026-11-26T05:04:27.682273+00:00",
+            "finished_monotonic_ms": 3423025595,
+            "process_id": 707,
+            "started_at_utc": "2026-11-26T05:04:25.791841+00:00",
+            "started_monotonic_ms": 3423023705
+          },
+          "job_id": "35c7b03b-9182-426c-abac-251cb20a4d52",
+          "receipt_sha256": "sha256:d9e5131aa40d82084879b9b7ca7bcb8c41422782e8e14dc6272bbfeb29972a14",
+          "slot": "03"
+        },
+        {
+          "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+          "compile_timing": {
+            "clock_domain": "authorized-netcup-host-monotonic",
+            "elapsed_ms": 2048,
+            "finished_at_utc": "2026-11-26T05:04:27.840836+00:00",
+            "finished_monotonic_ms": 3423025754,
+            "process_id": 608,
+            "started_at_utc": "2026-11-26T05:04:25.793641+00:00",
+            "started_monotonic_ms": 3423023706
+          },
+          "job_id": "5a34186a-5e97-4dd2-a876-6b7766e5d2f1",
+          "receipt_sha256": "sha256:052ed9f270859768b504342d936392e9184002dada0adb96c4faee826ff55b36",
+          "slot": "04"
+        },
+        {
+          "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+          "compile_timing": {
+            "clock_domain": "authorized-netcup-host-monotonic",
+            "elapsed_ms": 1934,
+            "finished_at_utc": "2026-11-26T05:04:27.727342+00:00",
+            "finished_monotonic_ms": 3423025640,
+            "process_id": 525,
+            "started_at_utc": "2026-11-26T05:04:25.793374+00:00",
+            "started_monotonic_ms": 3423023706
+          },
+          "job_id": "56c8e04e-5ee9-4328-b4ff-9b4b85964a1d",
+          "receipt_sha256": "sha256:ff4c1cac30f0ddb1a0ba94eda831979fc9411af57f0174b758cb8fb11546e59f",
+          "slot": "05"
+        },
+        {
+          "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+          "compile_timing": {
+            "clock_domain": "authorized-netcup-host-monotonic",
+            "elapsed_ms": 2088,
+            "finished_at_utc": "2026-11-26T05:04:27.883368+00:00",
+            "finished_monotonic_ms": 3423025796,
+            "process_id": 425,
+            "started_at_utc": "2026-11-26T05:04:25.795010+00:00",
+            "started_monotonic_ms": 3423023708
+          },
+          "job_id": "45c70106-c684-4c3c-b511-abb2841b4315",
+          "receipt_sha256": "sha256:02357a82bca9db88359de9a3b79dceb48387cac889b21aa35c4c41174ea61029",
+          "slot": "06"
+        }
+      ],
+      "evidence": "AUTHENTICATED_COMPILER_PROCESS_INTERVALS",
+      "overlap_duration_seconds": 1.887,
+      "peak_compilers": 6,
+      "shared_ordering_clock": "authorized-netcup-host-monotonic",
+      "submission_index": 12
+    },
+    "memory_events_delta": {
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "certified_admission": false,
+    "eligible_for_supply": false,
+    "independent_github_checks": 358
+  },
+  "workers": [
+    {
+      "slot": "01",
+      "worker_id": "test03-worker-01",
+      "api_origin": "http://127.0.0.1:19460",
+      "admission_branch": "Test_branches_01",
+      "admission_commit": "06780ae3528541df3249807f8b3648f823330628",
+      "registration_id": "cdb37cf8-8067-4ffe-8082-39215b55b30a",
+      "registration_binding_sha256": "sha256:f5a42ccae002523a8ec8b4443babe38cae35603939132295f4d69bafb4199c4e",
+      "common_binding": {
+        "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+        "container_identity": "aa2a26cfac22",
+        "dependency_lock_sha256": "sha256:6b397864209bfc0385b41f14f3f2ceca7df7be7bc9efda672c1adce205b0175b",
+        "environment_sha256": "sha256:2265560cc99ae95fc640884d2ae105217713b9ca6820ec5ef651e21ee214a34d",
+        "lease_generation": 1,
+        "lease_id": "c5daf5bd-ffb8-4017-b6a5-b7a346162215",
+        "registration_id": "cdb37cf8-8067-4ffe-8082-39215b55b30a",
+        "source_revision": 12,
+        "source_sha256": "sha256:ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+        "target_type_sha256": "sha256:59dc703911dc46825324a6eaba4b1b7818ba52753f3a20de24b29c4a3560f802",
+        "worker_instance_id": "test03-worker-01",
+        "workspace_epoch": 1
+      },
+      "success_lock_sha256": "sha256:f2b04eb9983866693996282cc640d6a1d8b2f4c45d39a3e700cd23d2556a70af",
+      "compiler_1_receipt_sha256": "sha256:eea4244643257bf9e0663b73e2de953e50848261cf0fcdc8a7107aba07ee62df",
+      "compiler_2_receipt_sha256": "sha256:30fb663917bf51f6bb0ac511287e9984a461a767804c02c9db4138e9207f34b4",
+      "selected_inventory_sha256": "sha256:c24748d647aa7250602871a3869f750ed6e9a933fa620617c8d89cb57234bf89",
+      "artifact_id": "722a390484048c74b6e1da14ee299cfc84cb1f7976d4c1bc4fdecae0d2efe220",
+      "archive_sha256": "sha256:ffe63367b6dabfc9839ab841c474164e2e8535d9e73f17b21ee3ac3b3461b1d2",
+      "size_bytes": 18698240,
+      "classification": "UNVERIFIED",
+      "certified_admission": false,
+      "eligible_for_supply": false,
+      "reuse_pass": true,
+      "publisher_readback_verified": true,
+      "result_branch": "Test_branches_01_result_cdb37cf8-8067-4ffe-8082-39215b55b30a",
+      "result_commit": "d5b366e66d4d13ad225f97c14aa2f3435919eed5",
+      "result_tree": "bac3cb0d19c3b63e5c2715fc8d96244603fb43e4",
+      "manifest_blob_sha": "4521d8fb296ec4c1e7a8e0abd5a280148fd13f84",
+      "result_url": "https://github.com/randogelist/Testboke/commit/d5b366e66d4d13ad225f97c14aa2f3435919eed5",
+      "autonomy": {
+        "final_feed_accepted_sequence": 211,
+        "first_status_arrival_after_final_feed_sequence": 220,
+        "ordering_domain": "52b9a89b-ce49-46b6-a9e2-fca1a89c6bdf",
+        "published_sequence": 219,
+        "verdict": "ESTABLISHED"
+      },
+      "timings": {
+        "clock_domain": "api-server-utc-wall-clock",
+        "compiler_1_audit_elapsed_ms": 1679,
+        "compiler_1_elapsed_ms": 1929,
+        "compiler_2_audit_elapsed_ms": 1635,
+        "compiler_2_elapsed_ms": 1839,
+        "final_feed_queue_seconds": 0.006053,
+        "final_feed_to_github_seconds": 188.753237,
+        "final_feed_to_lock_seconds": 17.629033,
+        "lock_to_stored_seconds": 129.216906,
+        "ordering_domain": "52b9a89b-ce49-46b6-a9e2-fca1a89c6bdf",
+        "registration_to_armed_seconds": 2.936861,
+        "registration_to_github_seconds": 233.950489,
+        "reuse_to_github_seconds": 7.69622,
+        "schema": "test03-worker-stage-timings-v1",
+        "scope": "Observed wall time including queue and scheduling waits",
+        "status": "COMPLETE",
+        "stored_to_reuse_seconds": 34.211078
+      },
+      "final_events": [
+        {
+          "event": "REGISTRATION_REQUESTED",
+          "observed_at": "2026-11-26T05:03:40.583404+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-register",
+          "sequence": 1
+        },
+        {
+          "event": "LEANER_REGISTERED",
+          "observed_at": "2026-11-26T05:03:43.520265+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-register",
+          "sequence": 14
+        },
+        {
+          "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+          "event": "FEED_ACCEPTED",
+          "observed_at": "2026-11-26T05:04:25.780656+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-feed-12",
+          "sequence": 211
+        },
+        {
+          "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+          "event": "COMPILER_PAIR_STARTED",
+          "observed_at": "2026-11-26T05:04:25.786709+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-feed-12",
+          "sequence": 212
+        },
+        {
+          "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+          "event": "SUCCESS_LOCK_SNAPPED",
+          "observed_at": "2026-11-26T05:04:43.409689+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-feed-12",
+          "sequence": 214
+        },
+        {
+          "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+          "event": "FINALIZATION_QUEUED",
+          "observed_at": "2026-11-26T05:04:44.638681+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-feed-12",
+          "sequence": 215
+        },
+        {
+          "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+          "event": "BINARY_STORED",
+          "observed_at": "2026-11-26T05:06:52.626595+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-feed-12",
+          "sequence": 216
+        },
+        {
+          "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+          "event": "BINARY_REUSE_VERIFIED",
+          "observed_at": "2026-11-26T05:07:26.837673+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-feed-12",
+          "sequence": 217
+        },
+        {
+          "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+          "event": "PUBLICATION_QUEUED",
+          "observed_at": "2026-11-26T05:07:26.837780+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-feed-12",
+          "sequence": 218
+        },
+        {
+          "attempt_id": "dab249a2-a95f-43a2-8d29-6380d4f3405d",
+          "event": "GITHUB_BINARY_PUBLISHED",
+          "observed_at": "2026-11-26T05:07:34.533893+00:00",
+          "request_id": "test03-run-01-7b5b447eb89f47f5b194cb5e40820923-feed-12",
+          "sequence": 219
+        }
+      ]
+    },
+    {
+      "slot": "02",
+      "worker_id": "test03-worker-02",
+      "api_origin": "http://127.0.0.1:19461",
+      "admission_branch": "Test_branches_02",
+      "admission_commit": "e447fe02e1fb6b6fa6d3d989a132723244010e4b",
+      "registration_id": "0500af60-a131-477e-960a-4c89f1af0493",
+      "registration_binding_sha256": "sha256:c42379b22affed9415680e2e2f1a0347d74e7af39b880a1cf3a382aad319170c",
+      "common_binding": {
+        "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+        "container_identity": "20b8e2a8d67b",
+        "dependency_lock_sha256": "sha256:6b397864209bfc0385b41f14f3f2ceca7df7be7bc9efda672c1adce205b0175b",
+        "environment_sha256": "sha256:7f472c39716aa2300304d2f67aaee1ffb57fe9295b95fc138633f263a01a4a54",
+        "lease_generation": 1,
+        "lease_id": "19626daf-b089-4c62-bd4e-8d88fd63ced1",
+        "registration_id": "0500af60-a131-477e-960a-4c89f1af0493",
+        "source_revision": 12,
+        "source_sha256": "sha256:ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+        "target_type_sha256": "sha256:59dc703911dc46825324a6eaba4b1b7818ba52753f3a20de24b29c4a3560f802",
+        "worker_instance_id": "test03-worker-02",
+        "workspace_epoch": 1
+      },
+      "success_lock_sha256": "sha256:49f4ad3621f4e5ca4b5c23d5c578f50db10ead99afa8eae4aa62ae4852e6817a",
+      "compiler_1_receipt_sha256": "sha256:af51abf0700e4096aed3efc3a069d634d30a9b36cc3e5f37f03ee63e85c9aca5",
+      "compiler_2_receipt_sha256": "sha256:3421c66e018d33ff005b64b4e185ee8f1547593dec84064345b0f61c48c3a7df",
+      "selected_inventory_sha256": "sha256:c24748d647aa7250602871a3869f750ed6e9a933fa620617c8d89cb57234bf89",
+      "artifact_id": "1a9716502508675844de840a4ceaaa8088b52ecd6e3c1d5e4b6d8f3f2cb67acb",
+      "archive_sha256": "sha256:8c6fbf4cd946cf88f3b602b984ccf41f0e5d0633a8d13011458658ed9c723e99",
+      "size_bytes": 18698240,
+      "classification": "UNVERIFIED",
+      "certified_admission": false,
+      "eligible_for_supply": false,
+      "reuse_pass": true,
+      "publisher_readback_verified": true,
+      "result_branch": "Test_branches_02_result_0500af60-a131-477e-960a-4c89f1af0493",
+      "result_commit": "24e9bf5154dfcbc103e1ab69e92a70b06570f4a4",
+      "result_tree": "21d56101e78198422cb73c1f4699cf031e6b1b4b",
+      "manifest_blob_sha": "c205a162ffe80b967a063b501d783b18c4b9d3be",
+      "result_url": "https://github.com/randogelist/Testboke/commit/24e9bf5154dfcbc103e1ab69e92a70b06570f4a4",
+      "autonomy": {
+        "final_feed_accepted_sequence": 212,
+        "first_status_arrival_after_final_feed_sequence": 221,
+        "ordering_domain": "7aeec2f7-0c34-485a-9bea-2e676fc41121",
+        "published_sequence": 220,
+        "verdict": "ESTABLISHED"
+      },
+      "timings": {
+        "clock_domain": "api-server-utc-wall-clock",
+        "compiler_1_audit_elapsed_ms": 1481,
+        "compiler_1_elapsed_ms": 2100,
+        "compiler_2_audit_elapsed_ms": 1719,
+        "compiler_2_elapsed_ms": 1781,
+        "final_feed_queue_seconds": 0.006468,
+        "final_feed_to_github_seconds": 70.910003,
+        "final_feed_to_lock_seconds": 22.702221,
+        "lock_to_stored_seconds": 5.200337,
+        "ordering_domain": "7aeec2f7-0c34-485a-9bea-2e676fc41121",
+        "registration_to_armed_seconds": 2.901656,
+        "registration_to_github_seconds": 116.106863,
+        "reuse_to_github_seconds": 7.900153,
+        "schema": "test03-worker-stage-timings-v1",
+        "scope": "Observed wall time including queue and scheduling waits",
+        "status": "COMPLETE",
+        "stored_to_reuse_seconds": 35.107292
+      },
+      "final_events": [
+        {
+          "event": "REGISTRATION_REQUESTED",
+          "observed_at": "2026-11-26T05:03:40.583886+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-register",
+          "sequence": 1
+        },
+        {
+          "event": "LEANER_REGISTERED",
+          "observed_at": "2026-11-26T05:03:43.485542+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-register",
+          "sequence": 13
+        },
+        {
+          "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+          "event": "FEED_ACCEPTED",
+          "observed_at": "2026-11-26T05:04:25.780746+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-feed-12",
+          "sequence": 212
+        },
+        {
+          "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+          "event": "COMPILER_PAIR_STARTED",
+          "observed_at": "2026-11-26T05:04:25.787214+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-feed-12",
+          "sequence": 213
+        },
+        {
+          "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+          "event": "SUCCESS_LOCK_SNAPPED",
+          "observed_at": "2026-11-26T05:04:48.482967+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-feed-12",
+          "sequence": 215
+        },
+        {
+          "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+          "event": "FINALIZATION_QUEUED",
+          "observed_at": "2026-11-26T05:04:49.703790+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-feed-12",
+          "sequence": 216
+        },
+        {
+          "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+          "event": "BINARY_STORED",
+          "observed_at": "2026-11-26T05:04:53.683304+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-feed-12",
+          "sequence": 217
+        },
+        {
+          "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+          "event": "BINARY_REUSE_VERIFIED",
+          "observed_at": "2026-11-26T05:05:28.790596+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-feed-12",
+          "sequence": 218
+        },
+        {
+          "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+          "event": "PUBLICATION_QUEUED",
+          "observed_at": "2026-11-26T05:05:28.790715+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-feed-12",
+          "sequence": 219
+        },
+        {
+          "attempt_id": "a757fc76-0378-4655-8d36-32e7f6700918",
+          "event": "GITHUB_BINARY_PUBLISHED",
+          "observed_at": "2026-11-26T05:05:36.690749+00:00",
+          "request_id": "test03-run-02-232f454f4b8a4defad17f7e2c426fb28-feed-12",
+          "sequence": 220
+        }
+      ]
+    },
+    {
+      "slot": "03",
+      "worker_id": "test03-worker-03",
+      "api_origin": "http://127.0.0.1:19462",
+      "admission_branch": "Test_branches_03",
+      "admission_commit": "398d044709e80a2b5b33932f5bf597f0cc5563f9",
+      "registration_id": "1c28eb0c-6e44-4435-9002-7f1a49d103d8",
+      "registration_binding_sha256": "sha256:76f513df62587c7eafb3bd209f16a807bf4392b50f0ef6a017b2c8c78297563d",
+      "common_binding": {
+        "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+        "container_identity": "45854758a34f",
+        "dependency_lock_sha256": "sha256:6b397864209bfc0385b41f14f3f2ceca7df7be7bc9efda672c1adce205b0175b",
+        "environment_sha256": "sha256:e8bd7baddad0b8d3742d9fec3f59dead11c3c40e94b04edae484e540ba222abd",
+        "lease_generation": 1,
+        "lease_id": "3ad0d29c-806b-461c-a6d4-34402ded54fc",
+        "registration_id": "1c28eb0c-6e44-4435-9002-7f1a49d103d8",
+        "source_revision": 12,
+        "source_sha256": "sha256:ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+        "target_type_sha256": "sha256:59dc703911dc46825324a6eaba4b1b7818ba52753f3a20de24b29c4a3560f802",
+        "worker_instance_id": "test03-worker-03",
+        "workspace_epoch": 1
+      },
+      "success_lock_sha256": "sha256:f20bd787094f276238750819909e3d461a2938ef2a543845cea41b9fdf3c7e5c",
+      "compiler_1_receipt_sha256": "sha256:d9e5131aa40d82084879b9b7ca7bcb8c41422782e8e14dc6272bbfeb29972a14",
+      "compiler_2_receipt_sha256": "sha256:6cf8206c9ee1b44d1c58fc75f70a888989ec2810a42bca61c87c2e5acd9e5f24",
+      "selected_inventory_sha256": "sha256:c24748d647aa7250602871a3869f750ed6e9a933fa620617c8d89cb57234bf89",
+      "artifact_id": "37aba5d0f89ab6f5d993348f69e6750367c4e92fa50d69bb534c234354aeadb8",
+      "archive_sha256": "sha256:3cf9f5c490b46b571da1c9cea958dfd786fd8e40680f95d50a898f48a1387a99",
+      "size_bytes": 18698240,
+      "classification": "UNVERIFIED",
+      "certified_admission": false,
+      "eligible_for_supply": false,
+      "reuse_pass": true,
+      "publisher_readback_verified": true,
+      "result_branch": "Test_branches_03_result_1c28eb0c-6e44-4435-9002-7f1a49d103d8",
+      "result_commit": "27cb747208574bb5d75d1af42c5d389c3959db8b",
+      "result_tree": "f16ee02e8bb33724c1670af2456279ce7e4b7b91",
+      "manifest_blob_sha": "fa1797a67ecd69332bdd7d151e7c7b860354df54",
+      "result_url": "https://github.com/randogelist/Testboke/commit/27cb747208574bb5d75d1af42c5d389c3959db8b",
+      "autonomy": {
+        "final_feed_accepted_sequence": 211,
+        "first_status_arrival_after_final_feed_sequence": 220,
+        "ordering_domain": "39551a07-cb23-48bf-9791-7d2babdf07f4",
+        "published_sequence": 219,
+        "verdict": "ESTABLISHED"
+      },
+      "timings": {
+        "clock_domain": "api-server-utc-wall-clock",
+        "compiler_1_audit_elapsed_ms": 2578,
+        "compiler_1_elapsed_ms": 1890,
+        "compiler_2_audit_elapsed_ms": 1832,
+        "compiler_2_elapsed_ms": 2026,
+        "final_feed_queue_seconds": 0.005351,
+        "final_feed_to_github_seconds": 336.358546,
+        "final_feed_to_lock_seconds": 14.474527,
+        "lock_to_stored_seconds": 276.901783,
+        "ordering_domain": "39551a07-cb23-48bf-9791-7d2babdf07f4",
+        "registration_to_armed_seconds": 2.885469,
+        "registration_to_github_seconds": 381.502004,
+        "reuse_to_github_seconds": 8.415529,
+        "schema": "test03-worker-stage-timings-v1",
+        "scope": "Observed wall time including queue and scheduling waits",
+        "status": "COMPLETE",
+        "stored_to_reuse_seconds": 36.566707
+      },
+      "final_events": [
+        {
+          "event": "REGISTRATION_REQUESTED",
+          "observed_at": "2026-11-26T05:03:40.636715+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-register",
+          "sequence": 1
+        },
+        {
+          "event": "LEANER_REGISTERED",
+          "observed_at": "2026-11-26T05:03:43.522184+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-register",
+          "sequence": 14
+        },
+        {
+          "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+          "event": "FEED_ACCEPTED",
+          "observed_at": "2026-11-26T05:04:25.780173+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-feed-12",
+          "sequence": 211
+        },
+        {
+          "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+          "event": "COMPILER_PAIR_STARTED",
+          "observed_at": "2026-11-26T05:04:25.785524+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-feed-12",
+          "sequence": 212
+        },
+        {
+          "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+          "event": "SUCCESS_LOCK_SNAPPED",
+          "observed_at": "2026-11-26T05:04:40.254700+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-feed-12",
+          "sequence": 214
+        },
+        {
+          "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+          "event": "FINALIZATION_QUEUED",
+          "observed_at": "2026-11-26T05:04:41.531512+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-feed-12",
+          "sequence": 215
+        },
+        {
+          "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+          "event": "BINARY_STORED",
+          "observed_at": "2026-11-26T05:09:17.156483+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-feed-12",
+          "sequence": 216
+        },
+        {
+          "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+          "event": "BINARY_REUSE_VERIFIED",
+          "observed_at": "2026-11-26T05:09:53.723190+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-feed-12",
+          "sequence": 217
+        },
+        {
+          "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+          "event": "PUBLICATION_QUEUED",
+          "observed_at": "2026-11-26T05:09:53.723755+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-feed-12",
+          "sequence": 218
+        },
+        {
+          "attempt_id": "e5600e9c-d684-47fd-b10f-8b46731e6b12",
+          "event": "GITHUB_BINARY_PUBLISHED",
+          "observed_at": "2026-11-26T05:10:02.138719+00:00",
+          "request_id": "test03-run-03-6ffd71d7c9724dcc920684a1613b733c-feed-12",
+          "sequence": 219
+        }
+      ]
+    },
+    {
+      "slot": "04",
+      "worker_id": "test03-worker-04",
+      "api_origin": "http://127.0.0.1:19463",
+      "admission_branch": "Test_branches_04",
+      "admission_commit": "4b6d4c3f0a0f73d2dadf7a34faf7053cdd22398b",
+      "registration_id": "010ffb08-27fb-4442-9626-458fe97a49e9",
+      "registration_binding_sha256": "sha256:863e2125f42cd50572ba59c9d3e86dc496be40c1fcdf2155dbe4b658e7eac77d",
+      "common_binding": {
+        "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+        "container_identity": "810bea2b586d",
+        "dependency_lock_sha256": "sha256:6b397864209bfc0385b41f14f3f2ceca7df7be7bc9efda672c1adce205b0175b",
+        "environment_sha256": "sha256:13b2c112bd977be232e94118b96177ea7fd2263f6057932dce27e34ce603b934",
+        "lease_generation": 1,
+        "lease_id": "cc9ab19a-5681-4962-8acb-50122c9db3ad",
+        "registration_id": "010ffb08-27fb-4442-9626-458fe97a49e9",
+        "source_revision": 12,
+        "source_sha256": "sha256:ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+        "target_type_sha256": "sha256:59dc703911dc46825324a6eaba4b1b7818ba52753f3a20de24b29c4a3560f802",
+        "worker_instance_id": "test03-worker-04",
+        "workspace_epoch": 1
+      },
+      "success_lock_sha256": "sha256:d1a351858d6207a3082d053449927cd6dd9ecd9a87c1b13c1e760948fe772bcd",
+      "compiler_1_receipt_sha256": "sha256:052ed9f270859768b504342d936392e9184002dada0adb96c4faee826ff55b36",
+      "compiler_2_receipt_sha256": "sha256:7204e3af4e2836a116846c0a16a19b002803bfdc0df7babbe338117ee953fa3e",
+      "selected_inventory_sha256": "sha256:c24748d647aa7250602871a3869f750ed6e9a933fa620617c8d89cb57234bf89",
+      "artifact_id": "fd0dfc376ffe77d54f2f43bd9ef6a5f785f47bc22edefbe2156587897daa0935",
+      "archive_sha256": "sha256:bfcc341ee566c03a031259bf8bb1cffc727011821918e7be0bb4a1ee2f439046",
+      "size_bytes": 18698240,
+      "classification": "UNVERIFIED",
+      "certified_admission": false,
+      "eligible_for_supply": false,
+      "reuse_pass": true,
+      "publisher_readback_verified": true,
+      "result_branch": "Test_branches_04_result_010ffb08-27fb-4442-9626-458fe97a49e9",
+      "result_commit": "1f4d95629a47fa30e11b1e4a6dc829c7a447a0f8",
+      "result_tree": "a942cf0964f4e174bfd92667e323c48fbd72240c",
+      "manifest_blob_sha": "a14d02917f20e85479a26e185302eb2582fe94d9",
+      "result_url": "https://github.com/randogelist/Testboke/commit/1f4d95629a47fa30e11b1e4a6dc829c7a447a0f8",
+      "autonomy": {
+        "final_feed_accepted_sequence": 210,
+        "first_status_arrival_after_final_feed_sequence": 219,
+        "ordering_domain": "d24f0926-bcd3-401e-9b35-db699c178920",
+        "published_sequence": 218,
+        "verdict": "ESTABLISHED"
+      },
+      "timings": {
+        "clock_domain": "api-server-utc-wall-clock",
+        "compiler_1_audit_elapsed_ms": 1530,
+        "compiler_1_elapsed_ms": 2048,
+        "compiler_2_audit_elapsed_ms": 1571,
+        "compiler_2_elapsed_ms": 1801,
+        "final_feed_queue_seconds": 0.006066,
+        "final_feed_to_github_seconds": 128.875048,
+        "final_feed_to_lock_seconds": 19.206594,
+        "lock_to_stored_seconds": 69.164224,
+        "ordering_domain": "d24f0926-bcd3-401e-9b35-db699c178920",
+        "registration_to_armed_seconds": 2.906876,
+        "registration_to_github_seconds": 174.072279,
+        "reuse_to_github_seconds": 8.49541,
+        "schema": "test03-worker-stage-timings-v1",
+        "scope": "Observed wall time including queue and scheduling waits",
+        "status": "COMPLETE",
+        "stored_to_reuse_seconds": 32.00882
+      },
+      "final_events": [
+        {
+          "event": "REGISTRATION_REQUESTED",
+          "observed_at": "2026-11-26T05:03:40.583585+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-register",
+          "sequence": 1
+        },
+        {
+          "event": "LEANER_REGISTERED",
+          "observed_at": "2026-11-26T05:03:43.490461+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-register",
+          "sequence": 14
+        },
+        {
+          "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+          "event": "FEED_ACCEPTED",
+          "observed_at": "2026-11-26T05:04:25.780816+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-feed-12",
+          "sequence": 210
+        },
+        {
+          "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+          "event": "COMPILER_PAIR_STARTED",
+          "observed_at": "2026-11-26T05:04:25.786882+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-feed-12",
+          "sequence": 211
+        },
+        {
+          "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+          "event": "SUCCESS_LOCK_SNAPPED",
+          "observed_at": "2026-11-26T05:04:44.987410+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-feed-12",
+          "sequence": 213
+        },
+        {
+          "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+          "event": "FINALIZATION_QUEUED",
+          "observed_at": "2026-11-26T05:04:46.351476+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-feed-12",
+          "sequence": 214
+        },
+        {
+          "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+          "event": "BINARY_STORED",
+          "observed_at": "2026-11-26T05:05:54.151634+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-feed-12",
+          "sequence": 215
+        },
+        {
+          "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+          "event": "BINARY_REUSE_VERIFIED",
+          "observed_at": "2026-11-26T05:06:26.160454+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-feed-12",
+          "sequence": 216
+        },
+        {
+          "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+          "event": "PUBLICATION_QUEUED",
+          "observed_at": "2026-11-26T05:06:26.160562+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-feed-12",
+          "sequence": 217
+        },
+        {
+          "attempt_id": "197b2867-8928-4fec-b4fd-84457f345a26",
+          "event": "GITHUB_BINARY_PUBLISHED",
+          "observed_at": "2026-11-26T05:06:34.655864+00:00",
+          "request_id": "test03-run-04-d4d521ac8bf6407684055db19cc120ec-feed-12",
+          "sequence": 218
+        }
+      ]
+    },
+    {
+      "slot": "05",
+      "worker_id": "test03-worker-05",
+      "api_origin": "http://127.0.0.1:19464",
+      "admission_branch": "Test_branches_05",
+      "admission_commit": "75902672d3b55b7c45e870666f5b04e58a94e8ab",
+      "registration_id": "12d4412a-17f8-4789-925f-b73c9495a7f7",
+      "registration_binding_sha256": "sha256:0accaac3433605517ced21be27cd459bf18083c312fd2eaae42ccf68a27d23bc",
+      "common_binding": {
+        "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+        "container_identity": "843a622498d6",
+        "dependency_lock_sha256": "sha256:6b397864209bfc0385b41f14f3f2ceca7df7be7bc9efda672c1adce205b0175b",
+        "environment_sha256": "sha256:8feeaecb17c6a21af904b8cc97b2ae1ae441b69916964dc6aa2ecd56c1626725",
+        "lease_generation": 1,
+        "lease_id": "4a129ff8-2272-4969-93d7-03c27628a371",
+        "registration_id": "12d4412a-17f8-4789-925f-b73c9495a7f7",
+        "source_revision": 12,
+        "source_sha256": "sha256:ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+        "target_type_sha256": "sha256:59dc703911dc46825324a6eaba4b1b7818ba52753f3a20de24b29c4a3560f802",
+        "worker_instance_id": "test03-worker-05",
+        "workspace_epoch": 1
+      },
+      "success_lock_sha256": "sha256:8af99a6540191e4ec265c2060ef868275db846f7cec5620b82290e3083391830",
+      "compiler_1_receipt_sha256": "sha256:ff4c1cac30f0ddb1a0ba94eda831979fc9411af57f0174b758cb8fb11546e59f",
+      "compiler_2_receipt_sha256": "sha256:97450303f6c1439bb7d1b211526f34610169de25948401cbbe40e77610d4c64e",
+      "selected_inventory_sha256": "sha256:c24748d647aa7250602871a3869f750ed6e9a933fa620617c8d89cb57234bf89",
+      "artifact_id": "4361a6342b77e7a257a61e8878d9a35866037e799ace1f6847cb30a3bee5d509",
+      "archive_sha256": "sha256:268c917b512544e213c4adaa33d8ea01c068baa23b7021eb578fbe09cee07c93",
+      "size_bytes": 18698240,
+      "classification": "UNVERIFIED",
+      "certified_admission": false,
+      "eligible_for_supply": false,
+      "reuse_pass": true,
+      "publisher_readback_verified": true,
+      "result_branch": "Test_branches_05_result_12d4412a-17f8-4789-925f-b73c9495a7f7",
+      "result_commit": "f037b15baa45f228b503330598b7e29876def0fe",
+      "result_tree": "e7741f70b7e94a534e9cd1d8b04a1f170efa2fac",
+      "manifest_blob_sha": "014a882a63fca5a6fa56c2205a0a040e9df1486f",
+      "result_url": "https://github.com/randogelist/Testboke/commit/f037b15baa45f228b503330598b7e29876def0fe",
+      "autonomy": {
+        "final_feed_accepted_sequence": 207,
+        "first_status_arrival_after_final_feed_sequence": 216,
+        "ordering_domain": "54218c92-bc2a-4aa2-80c5-27d3567ece5a",
+        "published_sequence": 215,
+        "verdict": "ESTABLISHED"
+      },
+      "timings": {
+        "clock_domain": "api-server-utc-wall-clock",
+        "compiler_1_audit_elapsed_ms": 1773,
+        "compiler_1_elapsed_ms": 1934,
+        "compiler_2_audit_elapsed_ms": 1520,
+        "compiler_2_elapsed_ms": 1831,
+        "final_feed_queue_seconds": 0.005477,
+        "final_feed_to_github_seconds": 283.466009,
+        "final_feed_to_lock_seconds": 16.000141,
+        "lock_to_stored_seconds": 225.374265,
+        "ordering_domain": "54218c92-bc2a-4aa2-80c5-27d3567ece5a",
+        "registration_to_armed_seconds": 2.457855,
+        "registration_to_github_seconds": 328.662256,
+        "reuse_to_github_seconds": 8.006452,
+        "schema": "test03-worker-stage-timings-v1",
+        "scope": "Observed wall time including queue and scheduling waits",
+        "status": "COMPLETE",
+        "stored_to_reuse_seconds": 34.085151
+      },
+      "final_events": [
+        {
+          "event": "REGISTRATION_REQUESTED",
+          "observed_at": "2026-11-26T05:03:40.584644+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-register",
+          "sequence": 1
+        },
+        {
+          "event": "LEANER_REGISTERED",
+          "observed_at": "2026-11-26T05:03:43.042499+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-register",
+          "sequence": 12
+        },
+        {
+          "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+          "event": "FEED_ACCEPTED",
+          "observed_at": "2026-11-26T05:04:25.780891+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-feed-12",
+          "sequence": 207
+        },
+        {
+          "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+          "event": "COMPILER_PAIR_STARTED",
+          "observed_at": "2026-11-26T05:04:25.786368+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-feed-12",
+          "sequence": 208
+        },
+        {
+          "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+          "event": "SUCCESS_LOCK_SNAPPED",
+          "observed_at": "2026-11-26T05:04:41.781032+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-feed-12",
+          "sequence": 210
+        },
+        {
+          "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+          "event": "FINALIZATION_QUEUED",
+          "observed_at": "2026-11-26T05:04:43.045920+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-feed-12",
+          "sequence": 211
+        },
+        {
+          "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+          "event": "BINARY_STORED",
+          "observed_at": "2026-11-26T05:08:27.155297+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-feed-12",
+          "sequence": 212
+        },
+        {
+          "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+          "event": "BINARY_REUSE_VERIFIED",
+          "observed_at": "2026-11-26T05:09:01.240448+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-feed-12",
+          "sequence": 213
+        },
+        {
+          "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+          "event": "PUBLICATION_QUEUED",
+          "observed_at": "2026-11-26T05:09:01.240596+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-feed-12",
+          "sequence": 214
+        },
+        {
+          "attempt_id": "3e8127bb-0333-41bf-a378-831ff0cb5a73",
+          "event": "GITHUB_BINARY_PUBLISHED",
+          "observed_at": "2026-11-26T05:09:09.246900+00:00",
+          "request_id": "test03-run-05-6bda4cb510a6479396fdbc4902866670-feed-12",
+          "sequence": 215
+        }
+      ]
+    },
+    {
+      "slot": "06",
+      "worker_id": "test03-worker-06",
+      "api_origin": "http://127.0.0.1:19465",
+      "admission_branch": "Test_branches_06",
+      "admission_commit": "ebe06ee23e294beac0bca842e20e4abe3907ac8f",
+      "registration_id": "a2ee7f97-0cea-4a95-98a2-72fa6f145762",
+      "registration_binding_sha256": "sha256:c7fe4bd0bf63fb8665b0359154d4631a5aa983bb359245866040ae92c1e5518f",
+      "common_binding": {
+        "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+        "container_identity": "23c752710447",
+        "dependency_lock_sha256": "sha256:6b397864209bfc0385b41f14f3f2ceca7df7be7bc9efda672c1adce205b0175b",
+        "environment_sha256": "sha256:768df270a343dc90637cfe2ac0dc94ebadf7e34ba4930ed2122501fbbfddb73c",
+        "lease_generation": 1,
+        "lease_id": "3edd03ab-de89-4e73-be95-c750ce9162ea",
+        "registration_id": "a2ee7f97-0cea-4a95-98a2-72fa6f145762",
+        "source_revision": 12,
+        "source_sha256": "sha256:ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+        "target_type_sha256": "sha256:59dc703911dc46825324a6eaba4b1b7818ba52753f3a20de24b29c4a3560f802",
+        "worker_instance_id": "test03-worker-06",
+        "workspace_epoch": 1
+      },
+      "success_lock_sha256": "sha256:2e838ec8a1354082193414f8979df3f89f31a37256a603d93c50bb16959b4cc9",
+      "compiler_1_receipt_sha256": "sha256:02357a82bca9db88359de9a3b79dceb48387cac889b21aa35c4c41174ea61029",
+      "compiler_2_receipt_sha256": "sha256:8801cc5d3df95f7aaa82abee85936d301fc407e77a20987b18b25e983e119052",
+      "selected_inventory_sha256": "sha256:c24748d647aa7250602871a3869f750ed6e9a933fa620617c8d89cb57234bf89",
+      "artifact_id": "deda7c04a74a28aae418175645a15da7ffa4d53a9fd7ff13c452c589cf1aeec6",
+      "archive_sha256": "sha256:83a93fcff3bd0439a045844e0d614d4ae5aea66152a21c4e73637b85a63db9dd",
+      "size_bytes": 18698240,
+      "classification": "UNVERIFIED",
+      "certified_admission": false,
+      "eligible_for_supply": false,
+      "reuse_pass": true,
+      "publisher_readback_verified": true,
+      "result_branch": "Test_branches_06_result_a2ee7f97-0cea-4a95-98a2-72fa6f145762",
+      "result_commit": "e2571104d0ea85436a2148f59fda091ce048d484",
+      "result_tree": "0504e60c69fcfb34d61c7a3fea37b7b971a7c8a1",
+      "manifest_blob_sha": "c4017ec32f06219f0837fc3bac206e49833b4697",
+      "result_url": "https://github.com/randogelist/Testboke/commit/e2571104d0ea85436a2148f59fda091ce048d484",
+      "autonomy": {
+        "final_feed_accepted_sequence": 212,
+        "first_status_arrival_after_final_feed_sequence": 221,
+        "ordering_domain": "418f10b9-a1b7-4284-967a-720ca84c73d3",
+        "published_sequence": 220,
+        "verdict": "ESTABLISHED"
+      },
+      "timings": {
+        "clock_domain": "api-server-utc-wall-clock",
+        "compiler_1_audit_elapsed_ms": 1633,
+        "compiler_1_elapsed_ms": 2088,
+        "compiler_2_audit_elapsed_ms": 1775,
+        "compiler_2_elapsed_ms": 1703,
+        "final_feed_queue_seconds": 0.005922,
+        "final_feed_to_github_seconds": 236.947632,
+        "final_feed_to_lock_seconds": 20.980764,
+        "lock_to_stored_seconds": 173.175113,
+        "ordering_domain": "418f10b9-a1b7-4284-967a-720ca84c73d3",
+        "registration_to_armed_seconds": 2.928919,
+        "registration_to_github_seconds": 282.144984,
+        "reuse_to_github_seconds": 8.302744,
+        "schema": "test03-worker-stage-timings-v1",
+        "scope": "Observed wall time including queue and scheduling waits",
+        "status": "COMPLETE",
+        "stored_to_reuse_seconds": 34.489011
+      },
+      "final_events": [
+        {
+          "event": "REGISTRATION_REQUESTED",
+          "observed_at": "2026-11-26T05:03:40.583193+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-register",
+          "sequence": 1
+        },
+        {
+          "event": "LEANER_REGISTERED",
+          "observed_at": "2026-11-26T05:03:43.512112+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-register",
+          "sequence": 14
+        },
+        {
+          "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+          "event": "FEED_ACCEPTED",
+          "observed_at": "2026-11-26T05:04:25.780545+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-feed-12",
+          "sequence": 212
+        },
+        {
+          "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+          "event": "COMPILER_PAIR_STARTED",
+          "observed_at": "2026-11-26T05:04:25.786467+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-feed-12",
+          "sequence": 213
+        },
+        {
+          "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+          "event": "SUCCESS_LOCK_SNAPPED",
+          "observed_at": "2026-11-26T05:04:46.761309+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-feed-12",
+          "sequence": 215
+        },
+        {
+          "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+          "event": "FINALIZATION_QUEUED",
+          "observed_at": "2026-11-26T05:04:48.031926+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-feed-12",
+          "sequence": 216
+        },
+        {
+          "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+          "event": "BINARY_STORED",
+          "observed_at": "2026-11-26T05:07:39.936422+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-feed-12",
+          "sequence": 217
+        },
+        {
+          "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+          "event": "BINARY_REUSE_VERIFIED",
+          "observed_at": "2026-11-26T05:08:14.425433+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-feed-12",
+          "sequence": 218
+        },
+        {
+          "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+          "event": "PUBLICATION_QUEUED",
+          "observed_at": "2026-11-26T05:08:14.425569+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-feed-12",
+          "sequence": 219
+        },
+        {
+          "attempt_id": "07406c8a-7d3e-4e98-80f3-525edffefe92",
+          "event": "GITHUB_BINARY_PUBLISHED",
+          "observed_at": "2026-11-26T05:08:22.728177+00:00",
+          "request_id": "test03-run-06-2be31bfa0d7c4d878e702e0158c490fa-feed-12",
+          "sequence": 220
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "report": "../reports/test03-execution.json",
+    "timings": "../reports/test03-timings.md",
+    "source": "Credential-free authenticated Netcup root-relay projections; full reports remain on Netcup.",
+    "components": [
+      {
+        "name": "preflight",
+        "canonical_sha256": "sha256:8ed217e6b39b8e73fa8b05f258e92819110702803972b3fc8d4200412c5b450a"
+      },
+      {
+        "name": "deployment",
+        "canonical_sha256": "sha256:c5be67b27b17a8bce0432ab0f8c604e056effd9bc031cb2ed453d7282fda156b"
+      },
+      {
+        "name": "e2e",
+        "canonical_sha256": "sha256:2719a8e2168397740db5bd27315962a423c899d6b0478d5d00016c680cc52f1c"
+      },
+      {
+        "name": "relay",
+        "canonical_sha256": "sha256:0eb0e6f6cbf1a84da757aa1849da0d1abfb2e9178c30432bec371bcd06e848b5"
+      },
+      {
+        "name": "memory",
+        "canonical_sha256": "sha256:df487430dfed2be12d50727cb33425d31becda289050e691925c1587fe51ee63"
+      }
+    ],
+    "independent_github_readback": "../reports/test03-github-readback.json",
+    "independent_github_readback_canonical_sha256": "sha256:6e01519f5abaa80135f74515310c41b8d5d402c0e739aac3a4bf629ddad00141"
+  },
+  "preserved": {
+    "test02_baseline": "TEST02-REAL-LEAN-BINARY-V1-20261126",
+    "setup_assignment": "../testcase03.json",
+    "setup_evidence": "../reports/test03-setup.json"
+  },
+  "integrity": {
+    "algorithm": "SHA-256",
+    "scope": "Canonical JSON of this document excluding integrity",
+    "value": "sha256:bc19b7c7c3d45ac48f9b16b710ce603deaf29fc43ca10c929ff219bd21e52cef"
+  }
+}

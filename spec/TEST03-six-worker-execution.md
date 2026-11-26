@@ -1,10 +1,27 @@
 # Test03: six concurrent real Lean workflows
 
-**Prepared; not executed.** This is a separate execution stage from the retained
-six-worker setup. The [assignment](../testcase03-execution.json) and
-[JSON specification](TEST03-six-worker-execution.json) define run
-`TEST03-RUN-20261126-01`. An exact provider pin is required before execution.
-The setup assignment and frozen Test02 baseline remain unchanged.
+**PASS on authorized Netcup; baseline frozen.** The
+[execution report](../reports/test03-execution.json) records 1,337 passing checks
+and six completed binary deliveries for `TEST03-RUN-20261126-01`. All six final
+compiler 1 processes overlapped for 1.887 seconds. Each worker recorded eleven
+FAILs followed by an audited dual PASS, then storage, fresh binary import and
+automatic Git publication before its first post-final-FEED STATUS.
+
+The [frozen manifest](../frozen/test03-execution-v1.json) pins runtime provider
+`5cb295ab4a32e0bab7da32e9020994b3afb31dbd`, executed consumer
+`c73ac5a339d0cae49635eadad7cc52ac0bdd6ad4`, and six result commits/archive hashes.
+The current [assignment](../testcase03-execution.json) is disabled. A future run
+needs a fresh identity/root and newly pinned assignment; behavior changes require
+a new baseline version. The setup assignment and frozen Test02 remain unchanged.
+
+The [timing report](../reports/test03-timings.md) records 406.067199 seconds overall,
+including the mandatory 360-second pause, and separates compiler process time
+from queue-inclusive delivery stages. Target audits and full finalization used
+separate serialized lanes to bound memory. Parent cgroup OOM counters did not
+increase during this E2E run. The authenticated publisher verified the stored and
+Git archive bytes. Separate coordinator GitHub readback passed
+[358 checks](../reports/test03-github-readback.json) of refs, trees, file metadata,
+source/manifest bytes and receipt digests.
 
 The [client](../client/test03.py) registers six fresh Leaner identities through
 the isolated APIs on localhost19460–19465. Each worker keeps its own existing

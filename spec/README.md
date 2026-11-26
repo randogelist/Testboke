@@ -5,6 +5,16 @@
 | [TEST01](TEST01-api-flow.md) · [JSON](TEST01-api-flow.json) | Does the Leaner/API conversation reach one lock, storage and automatic GitHub publication? | Verified with simulated compilers. |
 | [TEST02](TEST02-lock-binary-github.md) · [JSON](TEST02-lock-binary-github.json) | Does the locked, genuinely compiled Lean artifact survive storage, fresh import and GitHub publication with exactly the same bytes? | PASS on Netcup: 150 end-to-end, 65 fault and 53 restart/history checks. |
 | [TEST03](TEST03-six-worker-setup.md) · [JSON](TEST03-six-worker-setup.json) | Can six isolated Netcup workers register concurrently and become ARMED with execution disabled? | SETUP_READY: six ARMED workers; 136 passing setup checks. |
+| [TEST03 execution](TEST03-six-worker-execution.md) · [JSON](TEST03-six-worker-execution.json) | Do six real compiler workflows overlap and each complete lock, binary import and automatic Git publication? | Frozen PASS: 1,337 checks; six binary deliveries; 1.887-second six-process overlap. |
+
+The separate [execution report](../reports/test03-execution.json) and
+[timings](../reports/test03-timings.md) retain the six-worker run. Its
+[frozen baseline](../frozen/test03-execution-v1.json) pins the executed provider,
+consumer and six published results; current execution is disabled. The 406.067199-second
+client run includes the mandatory 360-second no-poll interval. Artifacts remain
+UNVERIFIED. Separate coordinator GitHub readback passed
+[358 checks](../reports/test03-github-readback.json). Archive SHA256 remains
+supported by the authenticated publisher's full-byte readback evidence.
 
 Test03 uses [testcase03.json](../testcase03.json) and
 [client/test03_setup.py](../client/test03_setup.py) under `TEST03_PARALLEL_SETUP_V1`.
@@ -50,4 +60,3 @@ The JSON files are test contracts, not accepted API request payloads. All real
 Lean, Lake and kernel execution belongs on the authorized Netcup host. Test results
 and missing evidence remain distinct from specification/static validation.
 
-[Test03 concurrent execution](TEST03-six-worker-execution.md) / [JSON](TEST03-six-worker-execution.json) defines the separately authorized six-worker FEED, lock, binary and publication test. Initial status: PREPARED_NOT_RUN.
