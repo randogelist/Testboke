@@ -1,0 +1,318 @@
+{
+  "schema": "test02-frozen-baseline-v1",
+  "baseline_id": "TEST02-REAL-LEAN-BINARY-V1-20261126",
+  "status": "FROZEN_PASS",
+  "scope": "Versioned, content-addressed approved test baseline; existing Netcup services continue running. This is not a server disk snapshot or a GitHub branch-protection rule.",
+  "change_policy": "Preserve these source, environment, assignment and result pins. Behavioral changes require a new baseline version. A repeat requires an explicitly authorized run with a new request/registration identity; never rewrite this result.",
+  "sources": {
+    "provider": {
+      "repository": "randogelist/workflows-paradise",
+      "commit": "410c42874f5190621c570fe61872ce01f97b6afa",
+      "evidence_commit": "85807e01c518ebfd1623b4027506689be4883192"
+    },
+    "consumer": {
+      "repository": "randogelist/Testboke",
+      "executed_assignment_commit": "5672905bf65ae6e1a197a564a4f462dff87ede0c",
+      "evidence_commit": "12da5094300e16e53b975b16d5f4291c42a75431"
+    },
+    "binary_store": {
+      "repository": "randogelist/workflows-paradise",
+      "commit": "ccbb635ad27c331479e8075b837a6300ee32e2f3"
+    },
+    "root_admin": {
+      "installed_source_revision": "d19e180cf3420efdbda4fcfdc682514e580c27f9"
+    }
+  },
+  "environment": {
+    "host": "v2202607376101477840",
+    "execution": "AUTHORIZED_NETCUP_DOCKER_ONLY",
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "environment_sha256": "sha256:44056092dbc9843573274a58c4c94ca0c233c6d8cf1853c6c432cd97ed8b0b90",
+    "dependency_lock_sha256": "sha256:6b397864209bfc0385b41f14f3f2ceca7df7be7bc9efda672c1adce205b0175b",
+    "target_type_sha256": "sha256:59dc703911dc46825324a6eaba4b1b7818ba52753f3a20de24b29c4a3560f802",
+    "compiler_binary_sha256": "sha256:e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "images": [
+      {
+        "service": "api",
+        "image": "sha256:598d46c84e9e9b98cc585e3316a80845f5ce5ff5240b6b4e8cb3169bda577fed"
+      },
+      {
+        "service": "compiler",
+        "image": "sha256:be710f6beadbfee1241a5170a03af0da632ed4db4d851955ef8954226c94c1b8"
+      },
+      {
+        "service": "binary-store",
+        "image": "sha256:7e0550bb8333573f2a862dc2709ef9d3b80603271a6436802dd9f8ed3428793e"
+      }
+    ],
+    "api_origin": "http://127.0.0.1:19450",
+    "binary_store_origin": "http://127.0.0.1:19437",
+    "foundation_image": "sha256:e26ea40a60ac33aa560df302b1d2c23f2eefdd275bca49354ee61244a0d4eb38"
+  },
+  "test": {
+    "id": "TEST02-REAL-LEAN-LOCK-BINARY-GITHUB",
+    "registration_id": "e2b788eb-8f07-4827-8720-0215613c8c03",
+    "attempt_id": "f10958ec-ea54-45d1-8555-33e669b17e10",
+    "target": "SimpleGraph.mulCayley_compl_singleton_one",
+    "source_sha256": "sha256:ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+    "batches": 12,
+    "lines_per_batch": 25,
+    "correct_batches": 6,
+    "incorrect_batches": 6,
+    "outcomes": [
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "FAIL",
+      "PASS"
+    ],
+    "intentional_no_poll_seconds": 120,
+    "success_lock_sha256": "sha256:295f1837e347fb243b1a28932756f605fe713369c69ccb708ed6ed8cc8939d53"
+  },
+  "result": {
+    "repository": "randogelist/Testboke",
+    "branch": "test/binary-case016-e2b788eb-8f07-4827-8720-0215613c8c03",
+    "commit": "64149945ca9bd0d5ec2f0099e89bb2c69daaf427",
+    "tree": "b9f0fdb73c416284d8687eb2ef759c5805364f43",
+    "artifact_id": "fcbc8bdfd6d00c5328b6b5b82af8d426764a5be921e5f2fe3dc1fc7077610dd2",
+    "archive_sha256": "sha256:36985db11e424e7e41a4cc6ad95b1d800e9ce39012fe3bd56ea9d70b97953376",
+    "size_bytes": 18698240,
+    "selected_inventory": [
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Cayley.ilean",
+        "sha256": "sha256:a252bb857b5bffcb75d717a02c79b720de031c600c836ba0733b78cfcd39930c",
+        "size_bytes": 17524
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Cayley.ir",
+        "sha256": "sha256:9e2d5602229621157543ad58e405ac198ec10e8fcd68a1e66b29ebf63ca29796",
+        "size_bytes": 15072
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Cayley.ir.sig",
+        "sha256": "sha256:9545868aea6fb2c64385d6ee9da0141d69f665b7479c2227d26ccafb602ca9cb",
+        "size_bytes": 176
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Cayley.olean",
+        "sha256": "sha256:d9057c91c97945f87b94f6b7598a3fa824b4a1a3d4bb749104d33d4d86bf7840",
+        "size_bytes": 124088
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Cayley.olean.private",
+        "sha256": "sha256:f4a40b9531fa3a5791937eea36c082a7fc9c0af927fad0a4ee5f337e8f7706cf",
+        "size_bytes": 237104
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Cayley.olean.server",
+        "sha256": "sha256:710fe1f4f61fd5c8f0c758b9eadae7a2285a7512f4f75be70c22e19999578d1f",
+        "size_bytes": 10224
+      }
+    ],
+    "selected_inventory_sha256": "sha256:c24748d647aa7250602871a3869f750ed6e9a933fa620617c8d89cb57234bf89",
+    "classification": "UNVERIFIED",
+    "certified_admission": false,
+    "eligible_for_supply": false
+  },
+  "validation": {
+    "e2e_checks": 150,
+    "fault_checks": 65,
+    "fault_scenarios": 14,
+    "history_checks": 53,
+    "deployment_run": 45749330379,
+    "execution_run": 45749830067,
+    "autonomy": {
+      "final_feed_accepted_sequence": 178,
+      "first_status_arrival_after_final_feed_sequence": 187,
+      "ordering_domain": "f374158e-8256-4f7d-94ed-baf3c6a3e283",
+      "published_sequence": 186,
+      "verdict": "ESTABLISHED"
+    }
+  },
+  "source_inventory": {
+    "provider": [
+      {
+        "path": "API/Docker_adapter/lean_lab/.dockerignore",
+        "git_blob_sha1": "81a05cd497832e1814c1a66fe811fbf4910de731",
+        "size_bytes": 83
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/Audit.lean",
+        "git_blob_sha1": "fb247fa0ebcd491a5a75efc37e2bf3c275da1cdf",
+        "size_bytes": 1311
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/Dockerfile.api",
+        "git_blob_sha1": "5c659e096cb89febd00ec4626bb3b7cf4ee77942",
+        "size_bytes": 478
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/Dockerfile.compiler",
+        "git_blob_sha1": "faa2099367098050066b05918e040ed0a3b4c636",
+        "size_bytes": 625
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/README.md",
+        "git_blob_sha1": "1d9f0d30f9554e03d96363d82a02ce4b6b63edf5",
+        "size_bytes": 2676
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/api.py",
+        "git_blob_sha1": "abb0f80fa7fefe54dab11b7ecb97d98359b10c5c",
+        "size_bytes": 46012
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/compiler.py",
+        "git_blob_sha1": "f4360bd9d8f38d9f204b014c956acfc332d63a64",
+        "size_bytes": 28379
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/compose.yaml",
+        "git_blob_sha1": "0ebddd2f0e22438e3383d4a4855b6abfe5005545",
+        "size_bytes": 2894
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/delivery.py",
+        "git_blob_sha1": "163ab3e055d8b614f7e3cb4bf52a2ffbe8467a57",
+        "size_bytes": 39736
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/deploy.sh",
+        "git_blob_sha1": "d970deaa9b77a0b346a02497369e32a1479861dc",
+        "size_bytes": 10536
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/install_delivery.sh",
+        "git_blob_sha1": "8fb148d821bbf0655eb31c64afdb36a7b4d479af",
+        "size_bytes": 4726
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/prepare_environment.py",
+        "git_blob_sha1": "6bc3a49059d3aeb3428a27271d95b8bdc4e335b2",
+        "size_bytes": 8762
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/prepare_foundation.sh",
+        "git_blob_sha1": "9de937a870e3d334c398230bceaec0fb481b1686",
+        "size_bytes": 1845
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/shared.py",
+        "git_blob_sha1": "9e0cb9492cb5f5f32eb13561df2a272a8a165f26",
+        "size_bytes": 9219
+      },
+      {
+        "path": "API/Docker_adapter/lean_lab/test_faults.py",
+        "git_blob_sha1": "e6cf94c14110627c156baac8d2687280e48b5ff1",
+        "size_bytes": 38293
+      }
+    ],
+    "consumer": [
+      {
+        "path": "client/test02.py",
+        "git_blob_sha1": "6a5f6c2fc3f5e32bbf83b24256ac182d856c2a95",
+        "size_bytes": 35560
+      },
+      {
+        "path": "fixture/LICENSE.mathlib",
+        "git_blob_sha1": "8dada3edaf50dbc082c9a125058f25def75e625a",
+        "size_bytes": 11357
+      },
+      {
+        "path": "fixture/Target.reference.lean",
+        "git_blob_sha1": "1c16c88849526e1d0ce17b05274cac94a127688c",
+        "size_bytes": 5043
+      },
+      {
+        "path": "fixture/fixture.json",
+        "git_blob_sha1": "2c4ecfad65bbf491c71118b24a41e5fcde1c2cd3",
+        "size_bytes": 25038
+      },
+      {
+        "path": "fixture/provenance.json",
+        "git_blob_sha1": "f3a1ffc75068962e365c6bb0add8f4b594eea19b",
+        "size_bytes": 854
+      },
+      {
+        "path": "spec/TEST02-lock-binary-github.json",
+        "git_blob_sha1": "cd0a8be9d745559bc9e95d0981ad361c39d9828c",
+        "size_bytes": 19108
+      },
+      {
+        "path": "spec/TEST02-lock-binary-github.md",
+        "git_blob_sha1": "c39e4e059766f95a8759a4e0b0d3395ad7bfb29b",
+        "size_bytes": 5920
+      },
+      {
+        "path": "testcase02.json",
+        "git_blob_sha1": "aaebee93c44537210bd2f7a05660b2f91337149c",
+        "size_bytes": 1452
+      }
+    ]
+  },
+  "freeze_observation": {
+    "observed_at": "2026-11-26T03:53:17.787509+00:00",
+    "workflow_run": 45751715306,
+    "relay_commit": "b698c5f2f82f9a3f47da2a8d2e4fb34fc67cc2ff",
+    "read_only": true,
+    "runtime_mutated": false,
+    "containers": [
+      {
+        "health": "healthy",
+        "image": "sha256:598d46c84e9e9b98cc585e3316a80845f5ce5ff5240b6b4e8cb3169bda577fed",
+        "service": "api",
+        "source_revision": "410c42874f5190621c570fe61872ce01f97b6afa",
+        "state": "running"
+      },
+      {
+        "health": "healthy",
+        "image": "sha256:be710f6beadbfee1241a5170a03af0da632ed4db4d851955ef8954226c94c1b8",
+        "service": "compiler",
+        "source_revision": "410c42874f5190621c570fe61872ce01f97b6afa",
+        "state": "running"
+      },
+      {
+        "health": "healthy",
+        "image": "sha256:7e0550bb8333573f2a862dc2709ef9d3b80603271a6436802dd9f8ed3428793e",
+        "service": "binary-store",
+        "source_revision": "ccbb635ad27c331479e8075b837a6300ee32e2f3",
+        "state": "running"
+      }
+    ],
+    "files": [
+      {
+        "file_sha256": "c34ffea1685ffeb1b2e80bd6bd21195182d99573a84feda0b300b4b06f2cf877",
+        "kind": "policy",
+        "size_bytes": 214
+      },
+      {
+        "file_sha256": "14fdf4bbbefcda309ca66a5a892dc3d16ec7dc94001a412768f824dfdd43f419",
+        "kind": "environment",
+        "size_bytes": 1151
+      },
+      {
+        "file_sha256": "a13583063158f732d0135761e7fc8687871f831935454dfceab608e6b0399d24",
+        "kind": "dependency_lock",
+        "size_bytes": 18246233
+      },
+      {
+        "file_sha256": "733cad4d90c353061d1609b3c29d93dea50cd748aa4aebecd9cbc3f67f0e977e",
+        "kind": "compose",
+        "size_bytes": 2894
+      }
+    ]
+  },
+  "integrity": {
+    "algorithm": "SHA-256",
+    "scope": "Canonical JSON of this document excluding integrity",
+    "value": "7ef4e246ecb34b6fe49da9d64e0d360b4d4d36947e8499563af1af3175c9586d"
+  }
+}

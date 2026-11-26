@@ -14,6 +14,13 @@ scenarios retain their explicit isolated or injected scope; they do not claim a
 live GitHub outage. The resulting artifact remains UNVERIFIED and ineligible for
 certified theorem supply.
 
+The passing Test02 baseline is frozen as `TEST02-REAL-LEAN-BINARY-V1-20261126` in
+[the frozen manifest](../frozen/test02-v1.json), with
+[timing evidence](../reports/test02-timings.md). Current assignment execution is
+disabled; reviewed replays use the pinned executed assignment. Behavior changes
+receive a new baseline version. This records exact versioned pins, without
+configuring GitHub administrative branch protection or taking a server disk snapshot.
+
 `success_lock ↔ binary ↔ GitHub` means a verified identity chain across asynchronous
 stages. The publication receipt identifies the stored package; its manifest
 identifies the lock, source, target and environment. It does not mean the three

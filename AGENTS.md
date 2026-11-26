@@ -2,6 +2,15 @@
 
 This repository is the system project's end-to-end test consumer.
 
+- Test02 baseline `TEST02-REAL-LEAN-BINARY-V1-20261126` is frozen in
+  [frozen/test02-v1.json](frozen/test02-v1.json); timing evidence is in
+  [reports/test02-timings.md](reports/test02-timings.md). Preserve its exact provider
+  pin, executed assignment and published result. Future behavior changes require
+  a new baseline version. The current `testcase02.json` disables execution;
+  a reviewed replay uses the immutable executed assignment at
+  `5672905bf65ae6e1a197a564a4f462dff87ede0c` and the frozen provider pin.
+  This freeze records versioned pins; it does not configure GitHub administrative
+  branch protection or create a server disk snapshot.
 - Read the selected `testcase.json` or `testcase02.json`, its exact `provider_commit`, the provider entrypoints
   and current patch notes before changing or running the test.
 - `main` contains test definitions and retained evidence. Result branches use

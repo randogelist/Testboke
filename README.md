@@ -18,6 +18,15 @@ Test 02 has a separate implementation and [runtime assignment](testcase02.json).
 Its [retained Netcup report](reports/test02-last-e2e.json) records a passing genuine
 compiled binary delivery run. Test01 and its original provider pin remain separate.
 
+Test02 is frozen as **TEST02-REAL-LEAN-BINARY-V1-20261126**. The
+[frozen manifest](frozen/test02-v1.json) retains the exact source and evidence pins;
+[timing measurements](reports/test02-timings.md) record the observed durations.
+The current assignment disables execution. A reviewed replay uses the immutable
+executed assignment at `5672905bf65ae6e1a197a564a4f462dff87ede0c` and its frozen
+provider pin. Future behavior changes require a new version while preserving this
+baseline and result. This is a freeze of versioned pins, not GitHub administrative
+branch protection or a server disk snapshot.
+
 ## Verified Test02 run
 
 [Netcup execution 45749830067](https://github.com/randogelist/workflows-paradise/actions/runs/45749830067)

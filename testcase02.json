@@ -2,7 +2,17 @@
   "schema": "testboke-testcase-v1",
   "test_id": "TEST02-REAL-LEAN-LOCK-BINARY-GITHUB",
   "status": "PASS",
-  "execution_enabled": true,
+  "execution_enabled": false,
+  "baseline": {
+    "id": "TEST02-REAL-LEAN-BINARY-V1-20261126",
+    "state": "FROZEN",
+    "manifest": "frozen/test02-v1.json",
+    "timings": "reports/test02-timings.md",
+    "executed_assignment_commit": "5672905bf65ae6e1a197a564a4f462dff87ede0c",
+    "replay_policy": "A reviewed replay uses the exact executed assignment and provider pin in the frozen manifest. Current assignment execution is disabled.",
+    "change_policy": "Future behavior changes require a new baseline version; preserve the approved baseline and result.",
+    "freeze_scope": "Versioned exact source and evidence pins; not GitHub administrative branch protection or a server disk snapshot."
+  },
   "test_spec": "spec/TEST02-lock-binary-github.json",
   "provider_repository": "randogelist/workflows-paradise",
   "provider_commit": "410c42874f5190621c570fe61872ce01f97b6afa",

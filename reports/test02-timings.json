@@ -1,0 +1,298 @@
+{
+  "schema": "test02-timing-report-v1",
+  "status": "PASS",
+  "baseline_id": "TEST02-REAL-LEAN-BINARY-V1-20261126",
+  "provider_commit": "410c42874f5190621c570fe61872ce01f97b6afa",
+  "registration_id": "e2b788eb-8f07-4827-8720-0215613c8c03",
+  "measurement": "Historical elapsed wall-clock differences from the same Netcup host, not CPU profiling or repeated benchmarks. Timings are rounded to microseconds in JSON and milliseconds in tables.",
+  "observation_sha256": "603aeabdcd9bf320101287fff1b888dbfb0e6d27f0d292e0990a39d669f0f5e0",
+  "observation_file": "test02-timing-observation.json",
+  "observation_run": "https://github.com/randogelist/workflows-paradise/actions/runs/45751715306",
+  "timing_collection_reran_test": false,
+  "stages": [
+    {
+      "step": "Register and arm",
+      "start_event": "REGISTRATION_REQUESTED",
+      "start_sequence": 1,
+      "started_at": "2026-11-26T03:35:01.317971+00:00",
+      "end_event": "LEANER_REGISTERED",
+      "end_sequence": 9,
+      "finished_at": "2026-11-26T03:35:02.952773+00:00",
+      "seconds": 1.634802,
+      "scope": "Includes Git base/branch reservation and compiler readiness checks."
+    },
+    {
+      "step": "Client transition to first batch",
+      "start_event": "LEANER_REGISTERED",
+      "start_sequence": 9,
+      "started_at": "2026-11-26T03:35:02.952773+00:00",
+      "end_event": "FEED_ACCEPTED",
+      "end_sequence": 11,
+      "finished_at": "2026-11-26T03:35:03.124455+00:00",
+      "seconds": 0.171682,
+      "scope": "Client polling/validation and first FEED transport."
+    },
+    {
+      "step": "Twelve-batch construction to success_lock",
+      "start_event": "FEED_ACCEPTED",
+      "start_sequence": 11,
+      "started_at": "2026-11-26T03:35:03.124455+00:00",
+      "end_event": "SUCCESS_LOCK_SNAPPED",
+      "end_sequence": 181,
+      "finished_at": "2026-11-26T03:35:42.288765+00:00",
+      "seconds": 39.16431,
+      "scope": "Includes all failed and successful compiler pairs, queue/transport, client pacing, validation and durable output staging."
+    },
+    {
+      "step": "Package, store and verify readback",
+      "start_event": "SUCCESS_LOCK_SNAPPED",
+      "start_sequence": 181,
+      "started_at": "2026-11-26T03:35:42.288765+00:00",
+      "end_event": "BINARY_STORED",
+      "end_sequence": 183,
+      "finished_at": "2026-11-26T03:35:44.675426+00:00",
+      "seconds": 2.386661,
+      "scope": "Includes outbox construction/pickup, tar packaging, upload and complete store readback; these substeps were not individually timed."
+    },
+    {
+      "step": "Fresh worker verification and binary import",
+      "start_event": "BINARY_STORED",
+      "start_sequence": 183,
+      "started_at": "2026-11-26T03:35:44.675426+00:00",
+      "end_event": "BINARY_REUSE_VERIFIED",
+      "end_sequence": 184,
+      "finished_at": "2026-11-26T03:36:19.883225+00:00",
+      "seconds": 35.207799,
+      "scope": "Includes container creation/start, complete environment/dependency verification, import/audit and receipt return; does not rebuild the target."
+    },
+    {
+      "step": "Queue Git publication",
+      "start_event": "BINARY_REUSE_VERIFIED",
+      "start_sequence": 184,
+      "started_at": "2026-11-26T03:36:19.883225+00:00",
+      "end_event": "PUBLICATION_QUEUED",
+      "end_sequence": 185,
+      "finished_at": "2026-11-26T03:36:19.883332+00:00",
+      "seconds": 0.000107,
+      "scope": "Difference between consecutive event timestamps; not an isolated operation or durability benchmark."
+    },
+    {
+      "step": "GitHub publish and verify readback",
+      "start_event": "PUBLICATION_QUEUED",
+      "start_sequence": 185,
+      "started_at": "2026-11-26T03:36:19.883332+00:00",
+      "end_event": "GITHUB_BINARY_PUBLISHED",
+      "end_sequence": 186,
+      "finished_at": "2026-11-26T03:36:27.336869+00:00",
+      "seconds": 7.453537,
+      "scope": "Includes Git operations, push, independent ref/tree/source/manifest/archive readback and API acknowledgement."
+    }
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "attempt_id": "f74b3184-8503-4e47-9260-519a4366fac6",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:03.124455+00:00",
+      "pair_started_at": "2026-11-26T03:35:03.127645+00:00",
+      "pair_finished_at": "2026-11-26T03:35:03.765903+00:00",
+      "queue_seconds": 0.00319,
+      "compiler_pair_cycle_seconds": 0.638258,
+      "accepted_to_finished_seconds": 0.641448
+    },
+    {
+      "batch": 2,
+      "attempt_id": "3beff7bc-46f6-404f-896e-6248b8b7fb7f",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:03.907136+00:00",
+      "pair_started_at": "2026-11-26T03:35:03.910367+00:00",
+      "pair_finished_at": "2026-11-26T03:35:07.010649+00:00",
+      "queue_seconds": 0.003231,
+      "compiler_pair_cycle_seconds": 3.100282,
+      "accepted_to_finished_seconds": 3.103513
+    },
+    {
+      "batch": 3,
+      "attempt_id": "951e587a-d7ba-49f9-9687-77dee261bb06",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:07.244388+00:00",
+      "pair_started_at": "2026-11-26T03:35:07.247433+00:00",
+      "pair_finished_at": "2026-11-26T03:35:10.149880+00:00",
+      "queue_seconds": 0.003045,
+      "compiler_pair_cycle_seconds": 2.902447,
+      "accepted_to_finished_seconds": 2.905492
+    },
+    {
+      "batch": 4,
+      "attempt_id": "b9b9577c-7dc7-44fd-bfef-6929ba84d472",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:10.332824+00:00",
+      "pair_started_at": "2026-11-26T03:35:10.336820+00:00",
+      "pair_finished_at": "2026-11-26T03:35:13.131430+00:00",
+      "queue_seconds": 0.003996,
+      "compiler_pair_cycle_seconds": 2.79461,
+      "accepted_to_finished_seconds": 2.798606
+    },
+    {
+      "batch": 5,
+      "attempt_id": "baeca664-0caf-4973-b14d-c92463b4efb0",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:13.169816+00:00",
+      "pair_started_at": "2026-11-26T03:35:13.172984+00:00",
+      "pair_finished_at": "2026-11-26T03:35:16.072948+00:00",
+      "queue_seconds": 0.003168,
+      "compiler_pair_cycle_seconds": 2.899964,
+      "accepted_to_finished_seconds": 2.903132
+    },
+    {
+      "batch": 6,
+      "attempt_id": "947fa0a2-28dc-4ecf-a698-8d37981adaff",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:16.262896+00:00",
+      "pair_started_at": "2026-11-26T03:35:16.266118+00:00",
+      "pair_finished_at": "2026-11-26T03:35:19.115108+00:00",
+      "queue_seconds": 0.003222,
+      "compiler_pair_cycle_seconds": 2.84899,
+      "accepted_to_finished_seconds": 2.852212
+    },
+    {
+      "batch": 7,
+      "attempt_id": "9967ccd5-fa08-48e3-83ab-c52e099d2b2a",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:19.354670+00:00",
+      "pair_started_at": "2026-11-26T03:35:19.358132+00:00",
+      "pair_finished_at": "2026-11-26T03:35:22.259086+00:00",
+      "queue_seconds": 0.003462,
+      "compiler_pair_cycle_seconds": 2.900954,
+      "accepted_to_finished_seconds": 2.904416
+    },
+    {
+      "batch": 8,
+      "attempt_id": "57c518c6-0f8d-4b27-a5f3-be8a241e403a",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:22.447373+00:00",
+      "pair_started_at": "2026-11-26T03:35:22.449870+00:00",
+      "pair_finished_at": "2026-11-26T03:35:25.343325+00:00",
+      "queue_seconds": 0.002497,
+      "compiler_pair_cycle_seconds": 2.893455,
+      "accepted_to_finished_seconds": 2.895952
+    },
+    {
+      "batch": 9,
+      "attempt_id": "f1763adc-b445-43e0-9989-8970a76d9362",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:25.539938+00:00",
+      "pair_started_at": "2026-11-26T03:35:25.542435+00:00",
+      "pair_finished_at": "2026-11-26T03:35:28.392164+00:00",
+      "queue_seconds": 0.002497,
+      "compiler_pair_cycle_seconds": 2.849729,
+      "accepted_to_finished_seconds": 2.852226
+    },
+    {
+      "batch": 10,
+      "attempt_id": "82c67d03-7859-435f-812a-5525dd705cc6",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:28.625066+00:00",
+      "pair_started_at": "2026-11-26T03:35:28.627926+00:00",
+      "pair_finished_at": "2026-11-26T03:35:31.580290+00:00",
+      "queue_seconds": 0.00286,
+      "compiler_pair_cycle_seconds": 2.952364,
+      "accepted_to_finished_seconds": 2.955224
+    },
+    {
+      "batch": 11,
+      "attempt_id": "b38bf57b-fefd-4a19-9d09-b9f5b111658f",
+      "outcome": "FAIL",
+      "feed_accepted_at": "2026-11-26T03:35:31.713633+00:00",
+      "pair_started_at": "2026-11-26T03:35:31.716690+00:00",
+      "pair_finished_at": "2026-11-26T03:35:34.760795+00:00",
+      "queue_seconds": 0.003057,
+      "compiler_pair_cycle_seconds": 3.044105,
+      "accepted_to_finished_seconds": 3.047162
+    },
+    {
+      "batch": 12,
+      "attempt_id": "f10958ec-ea54-45d1-8555-33e669b17e10",
+      "outcome": "PASS",
+      "feed_accepted_at": "2026-11-26T03:35:34.805004+00:00",
+      "pair_started_at": "2026-11-26T03:35:34.807877+00:00",
+      "pair_finished_at": "2026-11-26T03:35:42.288696+00:00",
+      "queue_seconds": 0.002873,
+      "compiler_pair_cycle_seconds": 7.480819,
+      "accepted_to_finished_seconds": 7.483692
+    }
+  ],
+  "report_intervals": [
+    {
+      "stage": "happy",
+      "started_at": "2026-11-26T03:35:01.303821+00:00",
+      "finished_at": "2026-11-26T03:37:34.887498+00:00",
+      "seconds": 153.583677,
+      "source_report_sha256": "4d92fb51a7bd1a9b7dc2ad09c16628dac2d0f6d92bdb5f836f1a5cd8f6db45be"
+    },
+    {
+      "stage": "faults",
+      "started_at": "2026-11-26T03:37:34.984449+00:00",
+      "finished_at": "2026-11-26T03:38:25.648675+00:00",
+      "seconds": 50.664226,
+      "source_report_sha256": "a488c1aeb557604e325cc3563444caeccde6c501c0e5a62d726098159b24448c"
+    },
+    {
+      "stage": "history",
+      "started_at": "2026-11-26T03:38:41.702877+00:00",
+      "finished_at": "2026-11-26T03:38:41.829858+00:00",
+      "seconds": 0.126981,
+      "source_report_sha256": "7a1ebb0aedf047635e049e1140d8035261b14fba62e32d2f0331d85083bb1de8"
+    }
+  ],
+  "root_jobs": [
+    {
+      "exit_code": 0,
+      "finished_at": "2026-11-26T03:34:02.327738+00:00",
+      "request_id": "ROOT-ADMIN-DEPLOY-20261126-11",
+      "started_at": "2026-11-26T03:30:24.704877+00:00",
+      "state": "SUCCEEDED",
+      "submitted_at": "2026-11-26T03:30:24.703122+00:00",
+      "queue_seconds": 0.001755,
+      "execution_seconds": 217.622861
+    },
+    {
+      "exit_code": 0,
+      "finished_at": "2026-11-26T03:38:41.843439+00:00",
+      "request_id": "ROOT-ADMIN-DEPLOY-20261126-12",
+      "started_at": "2026-11-26T03:34:59.357928+00:00",
+      "state": "SUCCEEDED",
+      "submitted_at": "2026-11-26T03:34:59.355769+00:00",
+      "queue_seconds": 0.002159,
+      "execution_seconds": 222.485511
+    }
+  ],
+  "summary": {
+    "registration_to_published_seconds": 86.018898,
+    "final_feed_to_success_lock_seconds": 7.483761,
+    "final_pair_cycle_seconds": 7.480819,
+    "final_pair_finished_to_lock_event_seconds": 6.9e-05,
+    "lock_to_outbox_event_seconds": 0.331362,
+    "outbox_to_stored_seconds": 2.055299,
+    "success_lock_to_published_seconds": 45.048104,
+    "final_feed_to_published_seconds": 52.531865,
+    "sum_compiler_pair_cycles_seconds": 37.305977,
+    "configured_no_poll_seconds": 120,
+    "final_feed_receipt_to_first_status_arrival_seconds": 120.001288,
+    "published_to_first_status_seconds": 67.472484,
+    "happy_client_seconds": 153.583677,
+    "fault_suite_seconds": 50.664226,
+    "fault_report_end_to_history_start_seconds": 16.054202,
+    "history_checks_seconds": 0.126981
+  },
+  "limitations": [
+    "Compiler 1, compiler 2, and individual audit durations were not recorded. The compiler-pair cycle includes HTTP return, API validation and successful-output staging.",
+    "Package-only, upload-only, cache-check-only, import-only and individual fault-case durations were not recorded.",
+    "The sub-millisecond lock and publication-queue gaps are event emission intervals, not measured transaction commit or fsync latency.",
+    "Restart setup duration is inferred as the interval from fault-report completion to history-check start; it includes process transitions and health waits.",
+    "The configured 120-second no-poll interval overlaps final compilation and delivery. It must not be added to pipeline stages.",
+    "Git commit timestamp was set from success_lock time and is not used to time publication.",
+    "The successful deployment reused an existing pinned Lean/toolchain/dependency foundation; its duration is not a clean-server installation benchmark.",
+    "One run with preinstalled dependencies; no mean, percentile, CPU-time, or warm/cold performance claim."
+  ]
+}
