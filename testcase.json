@@ -1,7 +1,7 @@
 {
   "schema": "testboke-testcase-v1",
   "test_id": "TESTBOKE-CASE016-AUTOMATIC-PUBLICATION",
-  "status": "PREPARED_NOT_RUN",
+  "status": "DUMMY_E2E_VERIFIED",
   "provider_repository": "randogelist/workflows-paradise",
   "provider_commit": "ccbb635ad27c331479e8075b837a6300ee32e2f3",
   "profile": "system-joint-dummy-api-v1",
@@ -47,5 +47,12 @@
     "FEED",
     "STATUS"
   ],
-  "client_github_access": false
+  "client_github_access": false,
+  "last_verified_run": {
+    "evidence": "reports/last-e2e.json",
+    "run_url": "https://github.com/randogelist/workflows-paradise/actions/runs/45742102802",
+    "base_commit": "cdfa27932250a825834da3076f22df88e4b3d79d",
+    "result_branch": "test/case016-7ffc8c77-02dd-4e4e-bdf2-4978c7bae52d",
+    "result_commit": "2eea6c63725c6a2409986a15a41615bff5effcda"
+  }
 }

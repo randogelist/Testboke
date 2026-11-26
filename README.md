@@ -9,6 +9,18 @@ durable state, binary storage and GitHub branch publication are real operations.
 The two compiler verdicts are simulations; this test does not establish a Lean
 proof, certified binary, unconditional theorem or production `SUCCESS_SNAP`.
 
+## Verified first run
+
+[Netcup run 45742102802](https://github.com/randogelist/workflows-paradise/actions/runs/45742102802) passed: 119 client checks,
+152 publication checks, 13 publisher checks and 17 independent GitHub readback checks.
+The twelve submissions produced eleven FAILs and then one PASS. Both matching
+compiler checks passed, one lock snapped, storage completed and the API publisher
+automatically created the [result branch](https://github.com/randogelist/Testboke/tree/test/case016-7ffc8c77-02dd-4e4e-bdf2-4978c7bae52d).
+
+[Retained report](reports/last-e2e.json) binds registration, compiler results, lock,
+artifact, source pins and published commit. The client used only RESET_TARGET, FEED
+and STATUS. This is a DUMMY compiler run with real storage and GitHub publication.
+
 ## One test cycle
 
 1. The coordinator pins this repository and the provider commit in
