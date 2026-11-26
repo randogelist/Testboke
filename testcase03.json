@@ -28,7 +28,7 @@
       "slot": "01",
       "worker_id": "test03-worker-01",
       "admission_branch": "Test_branches_01",
-      "admission_commit": null,
+      "admission_commit": "06780ae3528541df3249807f8b3648f823330628",
       "api_origin": "http://127.0.0.1:19460",
       "worker_root": "/opt/spinal-test03/workers/01"
     },
@@ -36,7 +36,7 @@
       "slot": "02",
       "worker_id": "test03-worker-02",
       "admission_branch": "Test_branches_02",
-      "admission_commit": null,
+      "admission_commit": "e447fe02e1fb6b6fa6d3d989a132723244010e4b",
       "api_origin": "http://127.0.0.1:19461",
       "worker_root": "/opt/spinal-test03/workers/02"
     },
@@ -44,7 +44,7 @@
       "slot": "03",
       "worker_id": "test03-worker-03",
       "admission_branch": "Test_branches_03",
-      "admission_commit": null,
+      "admission_commit": "398d044709e80a2b5b33932f5bf597f0cc5563f9",
       "api_origin": "http://127.0.0.1:19462",
       "worker_root": "/opt/spinal-test03/workers/03"
     },
@@ -52,7 +52,7 @@
       "slot": "04",
       "worker_id": "test03-worker-04",
       "admission_branch": "Test_branches_04",
-      "admission_commit": null,
+      "admission_commit": "4b6d4c3f0a0f73d2dadf7a34faf7053cdd22398b",
       "api_origin": "http://127.0.0.1:19463",
       "worker_root": "/opt/spinal-test03/workers/04"
     },
@@ -60,7 +60,7 @@
       "slot": "05",
       "worker_id": "test03-worker-05",
       "admission_branch": "Test_branches_05",
-      "admission_commit": null,
+      "admission_commit": "75902672d3b55b7c45e870666f5b04e58a94e8ab",
       "api_origin": "http://127.0.0.1:19464",
       "worker_root": "/opt/spinal-test03/workers/05"
     },
@@ -68,7 +68,7 @@
       "slot": "06",
       "worker_id": "test03-worker-06",
       "admission_branch": "Test_branches_06",
-      "admission_commit": null,
+      "admission_commit": "ebe06ee23e294beac0bca842e20e4abe3907ac8f",
       "api_origin": "http://127.0.0.1:19465",
       "worker_root": "/opt/spinal-test03/workers/06"
     }
