@@ -1,0 +1,51 @@
+{
+  "schema": "testboke-testcase-v1",
+  "test_id": "TESTBOKE-CASE016-AUTOMATIC-PUBLICATION",
+  "status": "PREPARED_NOT_RUN",
+  "provider_repository": "randogelist/workflows-paradise",
+  "provider_commit": "ccbb635ad27c331479e8075b837a6300ee32e2f3",
+  "profile": "system-joint-dummy-api-v1",
+  "execution_host": "v2202607376101477840",
+  "api_origin": "http://127.0.0.1:19436",
+  "target_id": "CASE016",
+  "target_theorem": "SimpleGraph.mulCayley_compl_singleton_one",
+  "fixture": "fixture/fixture.json",
+  "fixture_sha256": "6896926f2f55e8b3a97bfc5581c2f7dfcc69f4ec8c81dcb0bc4bc774fdccecbf",
+  "reference_source": "fixture/Target.reference.lean",
+  "batches": 12,
+  "lines_per_batch": 25,
+  "wrong_batches": 6,
+  "correct_batches": 6,
+  "expected_attempt_outcomes": [
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "PASS"
+  ],
+  "publication": {
+    "repository": "randogelist/Testboke",
+    "base_branch": "main",
+    "base_commit_binding": "Exact checked-out Testboke commit supplied by the authenticated coordinator",
+    "branch_rule": "test/case016-<registration_id>",
+    "automatic": true
+  },
+  "success": "Both matching compiler checks PASS, success_lock SNAPPED once, snapshot STORED, publisher remote readback verified, API publication PUBLISHED",
+  "simulation": true,
+  "lean_executed": false,
+  "proof_verified": false,
+  "certified_admission": false,
+  "public_worker_operations": [
+    "RESET_TARGET",
+    "FEED",
+    "STATUS"
+  ],
+  "client_github_access": false
+}

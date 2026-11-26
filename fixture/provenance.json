@@ -1,0 +1,15 @@
+{
+  "schema": "testboke-fixture-provenance-v1",
+  "source_repository": "leanprover-community/mathlib4",
+  "source_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "source_path": "Mathlib/Combinatorics/SimpleGraph/Cayley.lean",
+  "source_git_blob": "1c16c88849526e1d0ce17b05274cac94a127688c",
+  "source_sha256": "ec21f972d2a9d4c43c339d6793228b04b500b3bc21a3852a9416f6b29eb3486d",
+  "fixture_provider_repository": "randogelist/workflows-paradise",
+  "fixture_provider_commit": "64df6faeb052259ace981f9b4a47faf9ea2db404",
+  "fixture_provider_path": "API/spec/testbase/test01-mixed-feed/fixture.json",
+  "fixture_sha256": "6896926f2f55e8b3a97bfc5581c2f7dfcc69f4ec8c81dcb0bc4bc774fdccecbf",
+  "license": "Apache-2.0",
+  "license_file": "LICENSE.mathlib",
+  "scope": "Pinned Lean source and intentional fixture faults; no compilation or certification"
+}
