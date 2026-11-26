@@ -1,0 +1,138 @@
+{
+  "schema": "testboke-test-spec-v1",
+  "test_id": "TEST03",
+  "version": "1.0.0",
+  "status": "PREPARED_NOT_RUN",
+  "title": "Six isolated Netcup worker registrations",
+  "profile": "TEST03_PARALLEL_SETUP_V1",
+  "assignment": "../testcase03.json",
+  "setup_enabled": true,
+  "execution_enabled": false,
+  "host": "v2202607376101477840",
+  "workers": [
+    {
+      "slot": "01",
+      "worker_id": "test03-worker-01",
+      "admission_branch": "Test_branches_01",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19460",
+      "worker_root": "/opt/spinal-test03/workers/01"
+    },
+    {
+      "slot": "02",
+      "worker_id": "test03-worker-02",
+      "admission_branch": "Test_branches_02",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19461",
+      "worker_root": "/opt/spinal-test03/workers/02"
+    },
+    {
+      "slot": "03",
+      "worker_id": "test03-worker-03",
+      "admission_branch": "Test_branches_03",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19462",
+      "worker_root": "/opt/spinal-test03/workers/03"
+    },
+    {
+      "slot": "04",
+      "worker_id": "test03-worker-04",
+      "admission_branch": "Test_branches_04",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19463",
+      "worker_root": "/opt/spinal-test03/workers/04"
+    },
+    {
+      "slot": "05",
+      "worker_id": "test03-worker-05",
+      "admission_branch": "Test_branches_05",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19464",
+      "worker_root": "/opt/spinal-test03/workers/05"
+    },
+    {
+      "slot": "06",
+      "worker_id": "test03-worker-06",
+      "admission_branch": "Test_branches_06",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19465",
+      "worker_root": "/opt/spinal-test03/workers/06"
+    }
+  ],
+  "source_pins": {
+    "provider": "Exact testcase03.provider_commit and TEST03_PROVIDER_COMMIT must match.",
+    "consumer": "TEST03_CONSUMER_COMMIT identifies the exact client checkout.",
+    "admission": "Each worker freezes its own Test_branches_XX branch and exact admission_commit."
+  },
+  "client": {
+    "entrypoint": "client/test03_setup.py",
+    "concurrency": "ThreadPoolExecutor with six workers and a common dispatch barrier.",
+    "allowed_operations": [
+      "RESET_TARGET",
+      "STATUS"
+    ],
+    "forbidden_operations": [
+      "FEED",
+      "publication trigger",
+      "direct compiler calls"
+    ],
+    "persistent_requests": "Root-owned credentials-free JSON under /opt/spinal-test03/registration-requests/<provider_commit>/<slot>.json.",
+    "retry": "Reuse the same persisted request_id and prompt_id for the same provider and admission assignment. API-generated registration and lease UUIDs must remain unchanged.",
+    "request_fence": "A root-owned process lock prevents competing client processes from racing request creation.",
+    "deadline_seconds_per_worker": 180,
+    "token_location": "/opt/spinal-test03/workers/<slot>/secrets/api_token"
+  },
+  "registration": {
+    "wire_version": "testboke-real-lean-binary-v1",
+    "mode": "REAL_LEAN_TEST",
+    "target_id": "CASE016",
+    "autonomy": {
+      "no_poll_seconds": 120,
+      "deadline_seconds": 600,
+      "recovery_deadline_seconds": 180
+    },
+    "states": [
+      "REGISTERING",
+      "ARMED"
+    ],
+    "result_branch": "Test_branches_XX_result_<registration_id>",
+    "execution_enabled": false,
+    "feed_enabled": false
+  },
+  "acceptance": [
+    "All six independent API registrations reach ARMED.",
+    "Each registration matches its provider, exact admission branch/commit and persistent prompt/request identities.",
+    "Six distinct registration UUIDs, lease UUIDs, worker IDs, compiler container identities and environment digests.",
+    "Fresh authenticated API compiler-health projection is ready and matches the registered worker/container/environment.",
+    "Source remains the registered baseline at revision zero, with zero accepted FEED requests, attempts and finalizations.",
+    "Every success_lock remains OPEN; no artifact, reuse receipt or GitHub result publication exists.",
+    "Repeated RESET_TARGET returns its original acceptance and STATUS preserves the registration.",
+    "All registration task intervals overlap; timing is reported separately for every worker."
+  ],
+  "evidence": {
+    "schema": "test03-setup-registration-v1",
+    "marker": "TEST03_REGISTRATION_REPORT",
+    "report_env": "TEST03_REPORT_PATH",
+    "timings": [
+      "started_at",
+      "acceptance_elapsed_seconds",
+      "armed_at",
+      "armed_elapsed_seconds",
+      "finished_at",
+      "elapsed_seconds",
+      "registration_start_span_seconds"
+    ],
+    "excludes": [
+      "credentials",
+      "authorization headers",
+      "raw Lean source"
+    ],
+    "claims": "Readiness and concurrent registration only; no evidence of concurrent proof compilation."
+  },
+  "preserve": {
+    "test02_baseline": "TEST02-REAL-LEAN-BINARY-V1-20261126",
+    "modify_frozen_test02": false,
+    "local_lean_lake_kernel_execution": false,
+    "github_ci_compilation": false
+  }
+}

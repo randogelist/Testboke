@@ -1,0 +1,80 @@
+{
+  "schema": "testboke-testcase-v1",
+  "test_id": "TEST03-SIX-WORKER-SETUP",
+  "status": "PREPARED_NOT_RUN",
+  "profile": "TEST03_PARALLEL_SETUP_V1",
+  "setup_enabled": true,
+  "execution_enabled": false,
+  "provider_repository": "randogelist/workflows-paradise",
+  "provider_commit": "a61094b28387b20e820de5f6aafdf566749f81a1",
+  "test_spec": "spec/TEST03-six-worker-setup.json",
+  "execution_host": "v2202607376101477840",
+  "wire_version": "testboke-real-lean-binary-v1",
+  "mode": "REAL_LEAN_TEST",
+  "target_id": "CASE016",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "fixture": "fixture/fixture.json",
+  "fixture_sha256": "sha256:6896926f2f55e8b3a97bfc5581c2f7dfcc69f4ec8c81dcb0bc4bc774fdccecbf",
+  "baseline_source_sha256": "sha256:0264519d5456ad4c1c41356f0ab07a15446179d66c2f09ef714162707f87a1f7",
+  "registration_deadline_seconds": 180,
+  "public_operations": [
+    "RESET_TARGET",
+    "STATUS"
+  ],
+  "result_branch_rule": "<admission_branch>_result_<registration_id>",
+  "registration_requests_root": "/opt/spinal-test03/registration-requests",
+  "workers": [
+    {
+      "slot": "01",
+      "worker_id": "test03-worker-01",
+      "admission_branch": "Test_branches_01",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19460",
+      "worker_root": "/opt/spinal-test03/workers/01"
+    },
+    {
+      "slot": "02",
+      "worker_id": "test03-worker-02",
+      "admission_branch": "Test_branches_02",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19461",
+      "worker_root": "/opt/spinal-test03/workers/02"
+    },
+    {
+      "slot": "03",
+      "worker_id": "test03-worker-03",
+      "admission_branch": "Test_branches_03",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19462",
+      "worker_root": "/opt/spinal-test03/workers/03"
+    },
+    {
+      "slot": "04",
+      "worker_id": "test03-worker-04",
+      "admission_branch": "Test_branches_04",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19463",
+      "worker_root": "/opt/spinal-test03/workers/04"
+    },
+    {
+      "slot": "05",
+      "worker_id": "test03-worker-05",
+      "admission_branch": "Test_branches_05",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19464",
+      "worker_root": "/opt/spinal-test03/workers/05"
+    },
+    {
+      "slot": "06",
+      "worker_id": "test03-worker-06",
+      "admission_branch": "Test_branches_06",
+      "admission_commit": null,
+      "api_origin": "http://127.0.0.1:19465",
+      "worker_root": "/opt/spinal-test03/workers/06"
+    }
+  ],
+  "placeholder_policy": "Fill provider_commit and all six admission_commit values with exact Git commits before setup; null pins cannot execute.",
+  "scope": "Concurrent registration and readiness only. No FEED, proof compilation, binary creation or GitHub result publication.",
+  "frozen_test02_baseline": "TEST02-REAL-LEAN-BINARY-V1-20261126",
+  "frozen_test02_modified": false
+}

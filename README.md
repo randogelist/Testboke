@@ -13,6 +13,7 @@ proof, certified binary, unconditional theorem or production `SUCCESS_SNAP`.
 
 - [Test 01: API flow](spec/TEST01-api-flow.md) — documents the verified dummy run; [JSON contract](spec/TEST01-api-flow.json).
 - [Test 02: lock, binary and GitHub](spec/TEST02-lock-binary-github.md) — verified real Lean artifact production, import and publication; [JSON contract](spec/TEST02-lock-binary-github.json).
+- [Test 03: six-worker setup](spec/TEST03-six-worker-setup.md) — `PREPARED_NOT_RUN`; concurrent registration and readiness only; [JSON contract](spec/TEST03-six-worker-setup.json).
 
 Test 02 has a separate implementation and [runtime assignment](testcase02.json).
 Its [retained Netcup report](reports/test02-last-e2e.json) records a passing genuine
@@ -132,3 +133,18 @@ FEED; durable event ordering must establish autonomous publication.
 `--verify-history <report>` performs only read-only verification of the existing
 registration after the coordinator restarts API and delivery services.
 No local Lean execution, CI compilation or manual result-branch publication is used.
+
+## Test03 setup
+
+Test03 is **PREPARED_NOT_RUN** until retained Netcup evidence establishes readiness.
+Its [assignment](testcase03.json) selects `TEST03_PARALLEL_SETUP_V1` and pins six
+separate admission branches, `Test_branches_01` through `Test_branches_06`.
+The [setup client](client/test03_setup.py) registers workers on localhost ports
+19460–19465 concurrently, then uses STATUS to verify six distinct ARMED identities.
+Requests persist on Netcup so deployment retries reuse their original identities.
+
+Admission branches define the worker assignments. Reserved future result names
+are `Test_branches_XX_result_<registration_id>`. Setup keeps execution disabled:
+it sends no FEED, starts no proof compilation and creates no binary or result
+publication. Readiness and registration timings do not establish concurrent
+compilation performance. The frozen Test02 baseline and evidence remain separate.

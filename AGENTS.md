@@ -11,22 +11,35 @@ This repository is the system project's end-to-end test consumer.
   `5672905bf65ae6e1a197a564a4f462dff87ede0c` and the frozen provider pin.
   This freeze records versioned pins; it does not configure GitHub administrative
   branch protection or create a server disk snapshot.
-- Read the selected `testcase.json` or `testcase02.json`, its exact `provider_commit`, the provider entrypoints
-  and current patch notes before changing or running the test.
+- Read the selected assignment (`testcase.json`, `testcase02.json` or
+  `testcase03.json`), its exact `provider_commit`, the provider entrypoints and
+  current patch notes before changing or running the test.
+- Test03 uses `TEST03_PARALLEL_SETUP_V1` and
+  [client/test03_setup.py](client/test03_setup.py). Its status is
+  `PREPARED_NOT_RUN` until retained Netcup evidence establishes six ARMED workers.
+  Setup allows only RESET_TARGET and STATUS; execution and FEED remain disabled.
+  Never interpret registration readiness as concurrent proof compilation.
 - `main` contains test definitions and retained evidence. Result branches use
   `test/case016-<registration_id>` for Test01 or
   `test/binary-case016-<registration_id>` for Test02, and are created automatically by the API's
   publisher; do not manually publish a result as if the API produced it.
+- Test03 admission branches are `Test_branches_01` through `Test_branches_06`,
+  each pinned separately in `testcase03.json`. They contain admission definitions,
+  not completed results. Reserved future result names are
+  `Test_branches_XX_result_<registration_id>`; setup creates no result publication.
 - All Lean/Lake/kernel execution is restricted to authorized Netcup. Local work
   is reading, preparation and static validation. This first testcase uses no
   Lean execution: compiler checks are explicit simulations. Test02 requires genuine
   Netcup Docker compilation and binary import with its own exact runtime pin.
-- The Leaner client uses only the public API registration, FEED and STATUS
-  operations. It never accesses GitHub, root-administration or internal publisher
-  routes. It never carries GitHub or publisher credentials.
+- The end-to-end Leaner clients use only public API registration, FEED and STATUS;
+  the Test03 setup client uses registration and STATUS only. These clients
+  never access GitHub, root-administration or internal publisher routes and never
+  carry GitHub or publisher credentials.
 - Preserve source/fence/attempt bindings. Require both compiler PASS results,
   one durable success_lock, stored artifact integrity and a verified publication
-  receipt before reporting this test complete.
+  receipt before reporting a proof-delivery test complete. Test03 setup completion
+  instead requires six distinct ARMED registrations, fresh matching compiler
+  readiness and zero FEED requests, attempts, locks, binaries and publications.
 - Keep dummy evidence distinct from certified Lean proofs and unconditional
   supply. Do not use an `_unconditional` output branch for this testcase.
 - Credentials belong in host token files. Reports may contain source hashes,
