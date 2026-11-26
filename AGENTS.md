@@ -12,7 +12,7 @@ This repository is the system project's end-to-end test consumer.
   This freeze records versioned pins; it does not configure GitHub administrative
   branch protection or create a server disk snapshot.
 - Read the selected assignment (`testcase.json`, `testcase02.json` or
-  `testcase03.json`), its exact `provider_commit`, the provider entrypoints and
+  `testcase03.json` or `testcase03-execution.json`), its exact `provider_commit`, the provider entrypoints and
   current patch notes before changing or running the test.
 - Test03 uses `TEST03_PARALLEL_SETUP_V1` and
   [client/test03_setup.py](client/test03_setup.py). Its recorded status is
@@ -46,3 +46,11 @@ This repository is the system project's end-to-end test consumer.
 - Credentials belong in host token files. Reports may contain source hashes,
   generated identities, compiler tails and publication metadata, but no tokens
   or authorization headers.
+
+- The separately authorized Test03 execution stage uses `TEST03_PARALLEL_EXECUTION_V1`
+  and `testcase03-execution.json`. It creates fresh run-scoped registrations and
+  sends twelve 25-line batches to each of six workers. Preserve setup receipts and
+  frozen Test02. Require actual six-process timing overlap and all six verified
+  lock, stored binary, fresh import and Git publication chains before PASS.
+  The execution client uses a registered 360-second no-poll interval; internal
+  publisher readiness observations do not trigger public STATUS events.

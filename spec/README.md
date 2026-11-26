@@ -49,3 +49,5 @@ successfully in a fresh compatible Netcup worker without rebuilding the target.
 The JSON files are test contracts, not accepted API request payloads. All real
 Lean, Lake and kernel execution belongs on the authorized Netcup host. Test results
 and missing evidence remain distinct from specification/static validation.
+
+[Test03 concurrent execution](TEST03-six-worker-execution.md) / [JSON](TEST03-six-worker-execution.json) defines the separately authorized six-worker FEED, lock, binary and publication test. Initial status: PREPARED_NOT_RUN.

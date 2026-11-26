@@ -156,3 +156,7 @@ compilation performance. The frozen Test02 baseline and evidence remain separate
 used provider `a61094b28387b20e820de5f6aafdf566749f81a1` and consumer
 `1edc3b1ce725565dbfbd9fadb22eeb01c8ae454e`. All six admission refs were read back;
 the reserved future result refs were not created.
+
+## Test03 concurrent execution candidate
+
+The [execution assignment](testcase03-execution.json) and [execution specification](spec/TEST03-six-worker-execution.md) prepare six concurrent real Lean workflows, followed by automatic serialized binary delivery. Status: **PREPARED_NOT_RUN** until matching Netcup receipts exist. The earlier setup evidence and frozen Test02 remain retained.

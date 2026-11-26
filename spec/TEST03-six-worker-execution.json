@@ -1,0 +1,146 @@
+{
+  "schema": "testboke-test-spec-v1",
+  "test_id": "TEST03-EXECUTION",
+  "version": "1.0.0",
+  "status": "PREPARED_NOT_RUN",
+  "title": "Six concurrent real Lean workflows with binary publication",
+  "profile": "TEST03_PARALLEL_EXECUTION_V1",
+  "run_id": "TEST03-RUN-20261126-01",
+  "assignment": "../testcase03-execution.json",
+  "execution_enabled": true,
+  "execution_host": "v2202607376101477840",
+  "provider_commit": null,
+  "workers": [
+    {
+      "slot": "01",
+      "worker_id": "test03-worker-01",
+      "admission_branch": "Test_branches_01",
+      "admission_commit": "06780ae3528541df3249807f8b3648f823330628",
+      "api_origin": "http://127.0.0.1:19460",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/01"
+    },
+    {
+      "slot": "02",
+      "worker_id": "test03-worker-02",
+      "admission_branch": "Test_branches_02",
+      "admission_commit": "e447fe02e1fb6b6fa6d3d989a132723244010e4b",
+      "api_origin": "http://127.0.0.1:19461",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/02"
+    },
+    {
+      "slot": "03",
+      "worker_id": "test03-worker-03",
+      "admission_branch": "Test_branches_03",
+      "admission_commit": "398d044709e80a2b5b33932f5bf597f0cc5563f9",
+      "api_origin": "http://127.0.0.1:19462",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/03"
+    },
+    {
+      "slot": "04",
+      "worker_id": "test03-worker-04",
+      "admission_branch": "Test_branches_04",
+      "admission_commit": "4b6d4c3f0a0f73d2dadf7a34faf7053cdd22398b",
+      "api_origin": "http://127.0.0.1:19463",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/04"
+    },
+    {
+      "slot": "05",
+      "worker_id": "test03-worker-05",
+      "admission_branch": "Test_branches_05",
+      "admission_commit": "75902672d3b55b7c45e870666f5b04e58a94e8ab",
+      "api_origin": "http://127.0.0.1:19464",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/05"
+    },
+    {
+      "slot": "06",
+      "worker_id": "test03-worker-06",
+      "admission_branch": "Test_branches_06",
+      "admission_commit": "ebe06ee23e294beac0bca842e20e4abe3907ac8f",
+      "api_origin": "http://127.0.0.1:19465",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/06"
+    }
+  ],
+  "autonomy": {
+    "no_poll_seconds": 360,
+    "deadline_seconds": 600,
+    "recovery_deadline_seconds": 180
+  },
+  "prerequisites": [
+    "Six isolated API/compiler pairs with exact provider/environment/admission pins.",
+    "Separate runtime state under the execution run root; original setup registration state remains retained.",
+    "Host resource checks and publication barrier permit six compiler jobs while serializing package/import/Git work."
+  ],
+  "client": {
+    "entrypoint": "client/test03.py",
+    "allowed_operations": [
+      "RESET_TARGET",
+      "FEED",
+      "STATUS"
+    ],
+    "registration": "Register all six independent prompt/worker/lease identities before the first common FEED barrier.",
+    "submission": "Twelve synchronized batches per worker, each exactly 25 lines and three microgoals; six wrong and six correct patch classes.",
+    "retry": "Persist registration and FEED request bodies before transmission; reruns reuse exact IDs and API acceptance receipts.",
+    "barriers": [
+      "Before initial registration dispatch",
+      "Before each of 12 FEED batches",
+      "After all final FEED acceptances and before the no-poll interval"
+    ],
+    "no_poll": "After the last common acceptance barrier, every client makes no HTTP request for 360 seconds. Publication must precede the first later STATUS for each registration.",
+    "publications": "Observe autonomous publication only; no client GitHub/publisher credentials or trigger."
+  },
+  "acceptance": [
+    "Each worker records eleven real FAIL outcomes then a final audited dual PASS without suppressing unexpected early locks.",
+    "One immutable lock per worker binds its exact compiler receipts and selected output inventory.",
+    "Six stored packages import successfully in fresh compatible Netcup containers and Git readbacks match their exact stored bytes.",
+    "All six final compiler_1 process intervals share a positive intersection on the same Netcup monotonic clock.",
+    "Each publication occurs before that registration first post-final-FEED STATUS.",
+    "Replayed final FEED and historical STATUS preserve original attempt outcomes, lock, archive and commit identities.",
+    "Six distinct registrations, leases, workers, compiler containers, environment digests, lock hashes, artifact IDs and published commits."
+  ],
+  "compiler_timing": {
+    "receipt_field": "compile_timing",
+    "fields": [
+      "started_at_utc",
+      "finished_at_utc",
+      "started_monotonic_ms",
+      "finished_monotonic_ms",
+      "elapsed_ms",
+      "process_id",
+      "clock_domain"
+    ],
+    "clock_domain": "authorized-netcup-host-monotonic",
+    "scope": "Actual Lean Popen/wait interval; target audits are measured separately and excluded.",
+    "authentication": "Canonical receipt hash and authenticated API channel; this is not a cryptographic signature.",
+    "overlap_gate": "max(started_monotonic_ms) < min(finished_monotonic_ms) for final compiler_1 across all six workers."
+  },
+  "finalization": "All six workers must snap before serialized storage, fresh import and Git publication begin. The server barrier runs independently of STATUS.",
+  "evidence": {
+    "schema": "test03-concurrent-e2e-v1",
+    "marker": "TEST03_E2E_REPORT",
+    "report_env": "TEST03_REPORT_PATH",
+    "full_worker_reports": "<run-root>/reports/worker-XX.json",
+    "contains": [
+      "Source/admission pins",
+      "Per-attempt real compiler outcomes and receipt hashes",
+      "Actual process intervals",
+      "Lock/archive/reuse/Git receipts",
+      "Autonomy ordering",
+      "Per-worker elapsed times"
+    ],
+    "excludes": [
+      "Credentials",
+      "Authorization headers",
+      "Raw source in report"
+    ]
+  },
+  "scope": {
+    "real_compilation": true,
+    "repeat_test02_fault_suite": false,
+    "certified_admission": false,
+    "eligible_for_supply": false,
+    "local_lean_lake_kernel_execution": false,
+    "github_ci_compilation": false,
+    "frozen_test02_modified": false,
+    "setup_assignment_modified": false
+  }
+}

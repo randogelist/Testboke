@@ -1,0 +1,96 @@
+{
+  "schema": "testboke-testcase-v1",
+  "test_id": "TEST03-SIX-WORKER-REAL-BINARY-E2E",
+  "status": "PREPARED_NOT_RUN",
+  "profile": "TEST03_PARALLEL_EXECUTION_V1",
+  "run_id": "TEST03-RUN-20261126-01",
+  "execution_enabled": true,
+  "provider_repository": "randogelist/workflows-paradise",
+  "provider_commit": "d3d1d893a44bb7acffd81e6ebacb28a62f4c43d9",
+  "test_spec": "spec/TEST03-six-worker-execution.json",
+  "execution_host": "v2202607376101477840",
+  "wire_version": "testboke-real-lean-binary-v1",
+  "mode": "REAL_LEAN_TEST",
+  "target_id": "CASE016",
+  "target_theorem": "SimpleGraph.mulCayley_compl_singleton_one",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "fixture": "fixture/fixture.json",
+  "fixture_sha256": "sha256:6896926f2f55e8b3a97bfc5581c2f7dfcc69f4ec8c81dcb0bc4bc774fdccecbf",
+  "baseline_source_sha256": "sha256:0264519d5456ad4c1c41356f0ab07a15446179d66c2f09ef714162707f87a1f7",
+  "autonomy": {
+    "no_poll_seconds": 360,
+    "deadline_seconds": 600,
+    "recovery_deadline_seconds": 180
+  },
+  "workers": [
+    {
+      "slot": "01",
+      "worker_id": "test03-worker-01",
+      "admission_branch": "Test_branches_01",
+      "admission_commit": "06780ae3528541df3249807f8b3648f823330628",
+      "api_origin": "http://127.0.0.1:19460",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/01"
+    },
+    {
+      "slot": "02",
+      "worker_id": "test03-worker-02",
+      "admission_branch": "Test_branches_02",
+      "admission_commit": "e447fe02e1fb6b6fa6d3d989a132723244010e4b",
+      "api_origin": "http://127.0.0.1:19461",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/02"
+    },
+    {
+      "slot": "03",
+      "worker_id": "test03-worker-03",
+      "admission_branch": "Test_branches_03",
+      "admission_commit": "398d044709e80a2b5b33932f5bf597f0cc5563f9",
+      "api_origin": "http://127.0.0.1:19462",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/03"
+    },
+    {
+      "slot": "04",
+      "worker_id": "test03-worker-04",
+      "admission_branch": "Test_branches_04",
+      "admission_commit": "4b6d4c3f0a0f73d2dadf7a34faf7053cdd22398b",
+      "api_origin": "http://127.0.0.1:19463",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/04"
+    },
+    {
+      "slot": "05",
+      "worker_id": "test03-worker-05",
+      "admission_branch": "Test_branches_05",
+      "admission_commit": "75902672d3b55b7c45e870666f5b04e58a94e8ab",
+      "api_origin": "http://127.0.0.1:19464",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/05"
+    },
+    {
+      "slot": "06",
+      "worker_id": "test03-worker-06",
+      "admission_branch": "Test_branches_06",
+      "admission_commit": "ebe06ee23e294beac0bca842e20e4abe3907ac8f",
+      "api_origin": "http://127.0.0.1:19465",
+      "worker_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/workers/06"
+    }
+  ],
+  "batches_per_worker": 12,
+  "lines_per_batch": 25,
+  "wrong_batches_per_worker": 6,
+  "correct_batches_per_worker": 6,
+  "public_worker_operations": [
+    "RESET_TARGET",
+    "FEED",
+    "STATUS"
+  ],
+  "result_branch_rule": "<admission_branch>_result_<registration_id>",
+  "concurrency_gate": "Positive common intersection of all six final compiler_1 actual Lean process intervals on the Netcup host monotonic clock.",
+  "finalization": "All six workers must snap before serialized storage, fresh import and Git publication begin. The server barrier runs independently of STATUS.",
+  "registration_requests_root": "/opt/spinal-test03/executions/TEST03-RUN-20261126-01/registration-requests",
+  "simulation": false,
+  "certified_admission": false,
+  "eligible_for_supply": false,
+  "repeat_fault_suite": false,
+  "frozen_test02_baseline": "TEST02-REAL-LEAN-BINARY-V1-20261126",
+  "frozen_test02_modified": false,
+  "setup_assignment_preserved": "testcase03.json",
+  "placeholder_policy": "Set an exact provider commit before execution; a null provider pin cannot run."
+}
