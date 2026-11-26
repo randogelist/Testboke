@@ -39,6 +39,55 @@ def time_value(value):
     return parsed
 
 
+def observed_stage_timings(status):
+    """Describe existing authenticated event observations without driving work."""
+    attempt = status.get('attempt') or {}
+    event_names = {'REGISTRATION_REQUESTED', 'LEANER_REGISTERED', 'FEED_ACCEPTED',
+        'COMPILER_PAIR_STARTED', 'SUCCESS_LOCK_SNAPPED', 'FINALIZATION_QUEUED',
+        'BINARY_STORED', 'BINARY_REUSE_VERIFIED', 'PUBLICATION_QUEUED', 'GITHUB_BINARY_PUBLISHED'}
+    selected = [{key: event.get(key) for key in ['sequence', 'event', 'attempt_id', 'request_id', 'observed_at']}
+        for event in status.get('events', []) if event.get('event') in event_names and
+        (event.get('event') in {'REGISTRATION_REQUESTED', 'LEANER_REGISTERED'} or
+         event.get('attempt_id') == attempt.get('attempt_id'))]
+    timings = {'schema': 'test03-worker-stage-timings-v1', 'status': 'COMPLETE',
+        'clock_domain': 'api-server-utc-wall-clock',
+        'scope': 'Observed wall time including queue and scheduling waits',
+        'ordering_domain': status.get('ordering_domain')}
+    measured = {}
+    for name in event_names:
+        matches = [event for event in selected if event['event'] == name]
+        try:
+            if len(matches) == 1:
+                measured[name] = time_value(matches[0]['observed_at'])
+        except (ValueError, TypeError, baseline.CheckFailure):
+            pass
+    spans = [
+        ('registration_to_armed_seconds', 'REGISTRATION_REQUESTED', 'LEANER_REGISTERED'),
+        ('registration_to_github_seconds', 'REGISTRATION_REQUESTED', 'GITHUB_BINARY_PUBLISHED'),
+        ('final_feed_queue_seconds', 'FEED_ACCEPTED', 'COMPILER_PAIR_STARTED'),
+        ('final_feed_to_lock_seconds', 'FEED_ACCEPTED', 'SUCCESS_LOCK_SNAPPED'),
+        ('lock_to_stored_seconds', 'SUCCESS_LOCK_SNAPPED', 'BINARY_STORED'),
+        ('stored_to_reuse_seconds', 'BINARY_STORED', 'BINARY_REUSE_VERIFIED'),
+        ('reuse_to_github_seconds', 'BINARY_REUSE_VERIFIED', 'GITHUB_BINARY_PUBLISHED'),
+        ('final_feed_to_github_seconds', 'FEED_ACCEPTED', 'GITHUB_BINARY_PUBLISHED')]
+    for field, first, last in spans:
+        if first in measured and last in measured and measured[last] >= measured[first]:
+            timings[field] = round((measured[last] - measured[first]).total_seconds(), 6)
+        else:
+            timings['status'] = 'INCOMPLETE'
+    for name, receipt in (attempt.get('compiler_results') or {}).items():
+        if name in {'compiler_1', 'compiler_2'}:
+            elapsed = (receipt.get('compile_timing') or {}).get('elapsed_ms')
+            if type(elapsed) is int and elapsed >= 0:
+                timings[name + '_elapsed_ms'] = elapsed
+            audit_elapsed = ((receipt.get('audit') or {}).get('timing') or {}).get('elapsed_ms')
+            if type(audit_elapsed) is int and audit_elapsed >= 0:
+                timings[name + '_audit_elapsed_ms'] = audit_elapsed
+    if timings['status'] != 'COMPLETE':
+        timings['limitation'] = 'Missing or nonmonotonic server event times retained without a duration claim'
+    return timings, selected
+
+
 def request_state(testcase, worker):
     path = RUN_ROOT/'registration-requests'/(worker['slot'] + '.json')
     fixed = {'schema': 'test03-execution-requests-v1', 'run_id': RUN_ID,
@@ -318,6 +367,7 @@ class Worker(baseline.Leaner):
                 reuse_receipt=copy.deepcopy(final_status['reuse_receipt']), publication=copy.deepcopy(final_status['publication']),
                 autonomy=copy.deepcopy(final_status['autonomy']), final_request_id=final_request['request_id'],
                 compiled_binary_observed=True, binary_published=True, github_published=True)
+            self.report['timings'], self.report['final_events'] = observed_stage_timings(final_status)
             autonomy = final_status['autonomy']
             self.check('autonomy_before_first_post_final_status', autonomy.get('verdict') == 'ESTABLISHED' and
                 type(autonomy.get('published_sequence')) is int and
@@ -340,6 +390,7 @@ class Worker(baseline.Leaner):
             # The authenticated relay rehashes this complete receipt before
             # projecting timing metadata; an adjacent claimed hash is insufficient.
             self.report['final_compiler_1'] = copy.deepcopy(final_receipt)
+            self.report['final_compiler_2'] = copy.deepcopy(final_status['attempt']['compiler_results']['compiler_2'])
             self.report.update(status='PASS', e2e_pass=True, history_verification='PASS',
                 completion_signal='TEST03_WORKER_REAL_BINARY_E2E_PASS')
         except baseline.CheckFailure as error:
@@ -362,7 +413,7 @@ def worker_summary(report):
     for key in ['run_id', 'slot', 'worker_id', 'api_origin', 'api_url', 'admission_branch', 'admission_commit',
                 'consumer_commit', 'execution_enabled', 'lease_id', 'feed_count', 'elapsed_seconds',
                 'registration_elapsed_seconds', 'started_at', 'armed_at', 'finished_at', 'final_compiler_1',
-                'history_verification', 'persistent_requests_reused']:
+                'final_compiler_2', 'timings', 'final_events', 'history_verification', 'persistent_requests_reused']:
         if key in report:
             value[key] = report[key]
     return value

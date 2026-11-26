@@ -6,7 +6,7 @@
   "run_id": "TEST03-RUN-20261126-01",
   "execution_enabled": true,
   "provider_repository": "randogelist/workflows-paradise",
-  "provider_commit": "d3d1d893a44bb7acffd81e6ebacb28a62f4c43d9",
+  "provider_commit": "5cb295ab4a32e0bab7da32e9020994b3afb31dbd",
   "test_spec": "spec/TEST03-six-worker-execution.json",
   "execution_host": "v2202607376101477840",
   "wire_version": "testboke-real-lean-binary-v1",
