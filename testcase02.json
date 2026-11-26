@@ -5,7 +5,7 @@
   "execution_enabled": true,
   "test_spec": "spec/TEST02-lock-binary-github.json",
   "provider_repository": "randogelist/workflows-paradise",
-  "provider_commit": "ddc80e9f8d5a0408c2d50bf7d1d7eed7198409e6",
+  "provider_commit": "c4368d8fd0c27a746fdb10d6e8dc2fe6ac8c31eb",
   "profile": "testboke-real-lean-binary-v1",
   "mode": "REAL_LEAN_TEST",
   "execution_host": "v2202607376101477840",
