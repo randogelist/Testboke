@@ -15,8 +15,9 @@ This repository is the system project's end-to-end test consumer.
   `testcase03.json`), its exact `provider_commit`, the provider entrypoints and
   current patch notes before changing or running the test.
 - Test03 uses `TEST03_PARALLEL_SETUP_V1` and
-  [client/test03_setup.py](client/test03_setup.py). Its status is
-  `PREPARED_NOT_RUN` until retained Netcup evidence establishes six ARMED workers.
+  [client/test03_setup.py](client/test03_setup.py). Its recorded status is
+  `SETUP_READY`: [retained Netcup evidence](reports/test03-setup.json) establishes
+  six ARMED workers and 136 passing readiness/registration checks.
   Setup allows only RESET_TARGET and STATUS; execution and FEED remain disabled.
   Never interpret registration readiness as concurrent proof compilation.
 - `main` contains test definitions and retained evidence. Result branches use

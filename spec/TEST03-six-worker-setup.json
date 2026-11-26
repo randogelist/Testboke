@@ -2,7 +2,7 @@
   "schema": "testboke-test-spec-v1",
   "test_id": "TEST03",
   "version": "1.0.0",
-  "status": "PREPARED_NOT_RUN",
+  "status": "SETUP_READY",
   "title": "Six isolated Netcup worker registrations",
   "profile": "TEST03_PARALLEL_SETUP_V1",
   "assignment": "../testcase03.json",
@@ -14,7 +14,7 @@
       "slot": "01",
       "worker_id": "test03-worker-01",
       "admission_branch": "Test_branches_01",
-      "admission_commit": null,
+      "admission_commit": "06780ae3528541df3249807f8b3648f823330628",
       "api_origin": "http://127.0.0.1:19460",
       "worker_root": "/opt/spinal-test03/workers/01"
     },
@@ -22,7 +22,7 @@
       "slot": "02",
       "worker_id": "test03-worker-02",
       "admission_branch": "Test_branches_02",
-      "admission_commit": null,
+      "admission_commit": "e447fe02e1fb6b6fa6d3d989a132723244010e4b",
       "api_origin": "http://127.0.0.1:19461",
       "worker_root": "/opt/spinal-test03/workers/02"
     },
@@ -30,7 +30,7 @@
       "slot": "03",
       "worker_id": "test03-worker-03",
       "admission_branch": "Test_branches_03",
-      "admission_commit": null,
+      "admission_commit": "398d044709e80a2b5b33932f5bf597f0cc5563f9",
       "api_origin": "http://127.0.0.1:19462",
       "worker_root": "/opt/spinal-test03/workers/03"
     },
@@ -38,7 +38,7 @@
       "slot": "04",
       "worker_id": "test03-worker-04",
       "admission_branch": "Test_branches_04",
-      "admission_commit": null,
+      "admission_commit": "4b6d4c3f0a0f73d2dadf7a34faf7053cdd22398b",
       "api_origin": "http://127.0.0.1:19463",
       "worker_root": "/opt/spinal-test03/workers/04"
     },
@@ -46,7 +46,7 @@
       "slot": "05",
       "worker_id": "test03-worker-05",
       "admission_branch": "Test_branches_05",
-      "admission_commit": null,
+      "admission_commit": "75902672d3b55b7c45e870666f5b04e58a94e8ab",
       "api_origin": "http://127.0.0.1:19464",
       "worker_root": "/opt/spinal-test03/workers/05"
     },
@@ -54,7 +54,7 @@
       "slot": "06",
       "worker_id": "test03-worker-06",
       "admission_branch": "Test_branches_06",
-      "admission_commit": null,
+      "admission_commit": "ebe06ee23e294beac0bca842e20e4abe3907ac8f",
       "api_origin": "http://127.0.0.1:19465",
       "worker_root": "/opt/spinal-test03/workers/06"
     }
@@ -134,5 +134,77 @@
     "modify_frozen_test02": false,
     "local_lean_lake_kernel_execution": false,
     "github_ci_compilation": false
+  },
+  "provider_commit": "a61094b28387b20e820de5f6aafdf566749f81a1",
+  "executed_consumer_commit": "1edc3b1ce725565dbfbd9fadb22eeb01c8ae454e",
+  "last_setup": {
+    "status": "SETUP_READY",
+    "report": "../reports/test03-setup.json",
+    "provider_commit": "a61094b28387b20e820de5f6aafdf566749f81a1",
+    "executed_consumer_commit": "1edc3b1ce725565dbfbd9fadb22eeb01c8ae454e",
+    "github_run": "https://github.com/randogelist/workflows-paradise/actions/runs/45754538138",
+    "armed_workers": 6,
+    "coordinator_checks_passed": 10,
+    "worker_checks_passed": 126,
+    "total_checks_passed": 136,
+    "deployment_elapsed_seconds": 241.930811,
+    "registration_elapsed_seconds": 3.32948,
+    "registration_start_span_seconds": 0.001618,
+    "registration_windows_overlap": true,
+    "execution_enabled": false,
+    "feed_sent": false,
+    "lean_executed": false,
+    "concurrent_compilation_tested": false,
+    "reserved_result_refs_created": false,
+    "worker_timings": [
+      {
+        "slot": "01",
+        "registration_id": "21f34bea-3729-4c81-a005-126a3d2715a2",
+        "state": "ARMED",
+        "acceptance_elapsed_seconds": 0.011928,
+        "armed_elapsed_seconds": 3.03348,
+        "elapsed_seconds": 3.039856
+      },
+      {
+        "slot": "02",
+        "registration_id": "56063507-cf5c-4dd2-b273-4fa1404d3b30",
+        "state": "ARMED",
+        "acceptance_elapsed_seconds": 0.010032,
+        "armed_elapsed_seconds": 3.018336,
+        "elapsed_seconds": 3.028954
+      },
+      {
+        "slot": "03",
+        "registration_id": "9dc04de1-2319-40ca-99c5-40af6251b8f5",
+        "state": "ARMED",
+        "acceptance_elapsed_seconds": 0.012304,
+        "armed_elapsed_seconds": 3.122481,
+        "elapsed_seconds": 3.129069
+      },
+      {
+        "slot": "04",
+        "registration_id": "710a1e41-e6c6-4d75-b79a-28788d1cdcc1",
+        "state": "ARMED",
+        "acceptance_elapsed_seconds": 0.017025,
+        "armed_elapsed_seconds": 3.24949,
+        "elapsed_seconds": 3.256948
+      },
+      {
+        "slot": "05",
+        "registration_id": "13f42a93-9135-4fce-8437-8eef9bafe0f0",
+        "state": "ARMED",
+        "acceptance_elapsed_seconds": 0.012646,
+        "armed_elapsed_seconds": 3.262949,
+        "elapsed_seconds": 3.269532
+      },
+      {
+        "slot": "06",
+        "registration_id": "41616081-306b-4c8c-9748-b052e00b04a2",
+        "state": "ARMED",
+        "acceptance_elapsed_seconds": 0.01256,
+        "armed_elapsed_seconds": 3.120853,
+        "elapsed_seconds": 3.127536
+      }
+    ]
   }
 }
