@@ -12,11 +12,35 @@ proof, certified binary, unconditional theorem or production `SUCCESS_SNAP`.
 ## Test specifications
 
 - [Test 01: API flow](spec/TEST01-api-flow.md) — documents the verified dummy run; [JSON contract](spec/TEST01-api-flow.json).
-- [Test 02: lock, binary and GitHub](spec/TEST02-lock-binary-github.md) — designs real Lean artifact production, import and publication; [JSON contract](spec/TEST02-lock-binary-github.json).
+- [Test 02: lock, binary and GitHub](spec/TEST02-lock-binary-github.md) — verified real Lean artifact production, import and publication; [JSON contract](spec/TEST02-lock-binary-github.json).
 
 Test 02 has a separate implementation and [runtime assignment](testcase02.json).
-Its Netcup run evidence determines whether genuine compiled binary delivery passed;
-Test01 and its original provider pin remain separate.
+Its [retained Netcup report](reports/test02-last-e2e.json) records a passing genuine
+compiled binary delivery run. Test01 and its original provider pin remain separate.
+
+## Verified Test02 run
+
+[Netcup execution 45749830067](https://github.com/randogelist/workflows-paradise/actions/runs/45749830067)
+passed 150 end-to-end checks, 14 fault scenarios with 65 checks, and 53 history
+checks after restarting the API and delivery services. Twelve actual submissions
+produced eleven failures followed by an audited dual compiler PASS. One lock
+snapped, the persistent database stored the compiled package, a fresh Docker
+consumer imported its binaries, and the publisher created the
+[result branch](https://github.com/randogelist/Testboke/tree/test/binary-case016-e2b788eb-8f07-4827-8720-0215613c8c03)
+at [64149945](https://github.com/randogelist/Testboke/commit/64149945ca9bd0d5ec2f0099e89bb2c69daaf427).
+Publication occurred before the first STATUS after the registered 120-second pause.
+
+The 18,698,240-byte archive was read back from the database and GitHub with matching
+bytes and SHA256 `36985db11e424e7e41a4cc6ad95b1d800e9ce39012fe3bd56ea9d70b97953376`.
+The happy path used real Netcup compilation, storage and GitHub publication.
+Fault cases used isolated API state, temporary bare Git repositories and explicitly
+injected transports; actual negative Lean audits and a fresh Docker cache rejection
+were also checked. These cases do not establish a live GitHub outage test.
+
+The artifact remains **UNVERIFIED**, with certified admission and theorem supply
+disabled. The [report](reports/test02-last-e2e.json) binds runtime provider
+`410c42874f5190621c570fe61872ce01f97b6afa` and consumer base
+`5672905bf65ae6e1a197a564a4f462dff87ede0c` to the lock, archive and published commit.
 
 ## Verified first run
 

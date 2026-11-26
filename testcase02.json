@@ -1,7 +1,7 @@
 {
   "schema": "testboke-testcase-v1",
   "test_id": "TEST02-REAL-LEAN-LOCK-BINARY-GITHUB",
-  "status": "IMPLEMENTATION_PREPARED_NOT_RUN",
+  "status": "PASS",
   "execution_enabled": true,
   "test_spec": "spec/TEST02-lock-binary-github.json",
   "provider_repository": "randogelist/workflows-paradise",
@@ -39,5 +39,24 @@
   "client_github_access": false,
   "simulation": false,
   "certified_admission": false,
-  "eligible_for_supply": false
+  "eligible_for_supply": false,
+  "last_execution": {
+    "status": "PASS",
+    "report": "reports/test02-last-e2e.json",
+    "execution_run": "https://github.com/randogelist/workflows-paradise/actions/runs/45749830067",
+    "provider_commit": "410c42874f5190621c570fe61872ce01f97b6afa",
+    "testboke_base_commit": "5672905bf65ae6e1a197a564a4f462dff87ede0c",
+    "result_branch": "https://github.com/randogelist/Testboke/tree/test/binary-case016-e2b788eb-8f07-4827-8720-0215613c8c03",
+    "result_commit": "https://github.com/randogelist/Testboke/commit/64149945ca9bd0d5ec2f0099e89bb2c69daaf427",
+    "registration_id": "e2b788eb-8f07-4827-8720-0215613c8c03",
+    "e2e_checks_passed": 150,
+    "fault_scenarios_passed": 14,
+    "fault_checks_passed": 65,
+    "restart_history_checks_passed": 53,
+    "autonomy_verdict": "ESTABLISHED",
+    "classification": "UNVERIFIED",
+    "certified_admission": false,
+    "eligible_for_supply": false,
+    "scope": "Real Netcup paired compilation, stored binary import and automatic GitHub publication. Fault scenarios use isolated API state, temporary bare Git repositories and explicitly injected transports, with actual negative Lean audit and fresh Docker cache checks."
+  }
 }

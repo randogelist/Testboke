@@ -1,8 +1,19 @@
 # Test02: success_lock, Lean binary and GitHub publication
 
-**Implemented; Netcup verification pending.** [The JSON blueprint](TEST02-lock-binary-github.json)
-and [runtime assignment](../testcase02.json) pin the isolated real-Lean implementation.
-Prepared code does not establish a passing run or published binary.
+**PASS on authorized Netcup.** The [retained report](../reports/test02-last-e2e.json)
+records 150 end-to-end checks, fourteen fault scenarios with 65 checks, and 53
+history checks after restarting the deployed API and delivery services.
+[The JSON blueprint](TEST02-lock-binary-github.json) and
+[runtime assignment](../testcase02.json) retain the exact runtime provider pin.
+
+The successful run used provider `410c42874f5190621c570fe61872ce01f97b6afa` and
+consumer base `5672905bf65ae6e1a197a564a4f462dff87ede0c`. Automatic publication
+created [commit 64149945](https://github.com/randogelist/Testboke/commit/64149945ca9bd0d5ec2f0099e89bb2c69daaf427)
+on [the registered test branch](https://github.com/randogelist/Testboke/tree/test/binary-case016-e2b788eb-8f07-4827-8720-0215613c8c03).
+The 18,698,240-byte database and GitHub archives matched SHA256
+`36985db11e424e7e41a4cc6ad95b1d800e9ce39012fe3bd56ea9d70b97953376`.
+Publication sequence 186 preceded the first post-final-FEED STATUS sequence 187.
+The package remains **UNVERIFIED**, without certified admission or theorem supply.
 
 Test02 checks that the binary published on GitHub is exactly the binary produced by
 the successful registered compilation, preserved through packaging and the database.
@@ -78,10 +89,14 @@ results remain untouched. Corruption is injected through test transport/output
 fixtures or disposable scenario objects, without editing verified GitHub results
 or shared dependency caches. Each fault has an explicit injection stage, so a
 previously published run is never retrospectively expected to be unpublished.
-The coordinator tests missing/stale compiler evidence, a zero exit with
-an invalid target, changed binaries after lock, corrupted storage, incompatible
-imports, database/GitHub outages, restarts, conflicting branches, corrupted remote
-bytes and a crash after push before acknowledgement. Replays must retain one lock,
+The passing execution combined real Netcup negative target audits and a fresh
+Docker cache-rejection check with isolated API persistence, temporary bare Git
+repositories and injected compiler/store/publisher/readback transports. F01-F14
+record the exact layer and checks exercised in the JSON blueprint and retained
+report. The publisher-outage case used an injected failure and isolated Git recovery;
+it does not claim a live GitHub outage. PASS covers each implemented scenario,
+without claiming every alternative fault mechanism in its design was exercised.
+Replays must retain one lock,
 one package and one commit. A DUMMY or JSON-only artifact cannot pass Test02.
 
 For autonomy, register a 120-second no-poll interval and a 600-second overall

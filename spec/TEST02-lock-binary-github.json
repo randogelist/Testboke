@@ -2,15 +2,15 @@
   "schema": "testboke-test-spec-v1",
   "test_id": "TEST02",
   "title": "Bind success_lock, compiled Lean package and GitHub publication",
-  "status": "IMPLEMENTED_NOT_RUN",
+  "status": "PASS",
   "execution_enabled": true,
   "baseline": {
     "provider_repository": "randogelist/workflows-paradise",
     "observed_dummy_provider_commit": "ccbb635ad27c331479e8075b837a6300ee32e2f3",
     "runtime_provider_commit": "410c42874f5190621c570fe61872ce01f97b6afa",
-    "consumer_base_commit": null,
+    "consumer_base_commit": "5672905bf65ae6e1a197a564a4f462dff87ede0c",
     "proposed_profile": "TESTBOKE_REAL_LEAN_BINARY_V1",
-    "compatibility": "Implemented as an isolated real-Lean test profile. Execution requires the exact runtime provider pin and verified Netcup preflight; the DUMMY profile remains separate.",
+    "compatibility": "Verified isolated real-Lean test profile at the recorded provider and consumer pins; Test01 and its DUMMY profile remain separate.",
     "consumer_base_commit_binding": "Exact Testboke checkout supplied by the authenticated coordinator; retained in the runtime registration and report."
   },
   "execution": {
@@ -27,7 +27,7 @@
     "leaner_github_or_publisher_access": false,
     "fault_injection_owner": "Trusted Netcup coordinator; isolated testcase state and test branches only",
     "new_public_worker_routes": false,
-    "wire_contract": "Resolve an implemented profile using the existing five route names before enabling; these JSON fields are a test specification, not a live request body."
+    "wire_contract": "Implemented profile testboke-real-lean-binary-v1 uses RESET_TARGET, FEED and STATUS. These JSON fields are a test specification, not a live request body."
   },
   "target": {
     "case_id": "CASE016",
@@ -39,9 +39,13 @@
     "fixture_sha256": "6896926f2f55e8b3a97bfc5581c2f7dfcc69f4ec8c81dcb0bc4bc774fdccecbf",
     "candidate_toolchain": "leanprover/lean4:v4.33.0",
     "candidate_mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
-    "expected_type_sha256": null,
-    "registered_environment_sha256": null,
-    "allowed_axioms": null,
+    "expected_type_sha256": "sha256:59dc703911dc46825324a6eaba4b1b7818ba52753f3a20de24b29c4a3560f802",
+    "registered_environment_sha256": "sha256:44056092dbc9843573274a58c4c94ca0c233c6d8cf1853c6c432cd97ed8b0b90",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "preflight": "On Netcup resolve exact compiler/image digests, complete dependency member hashes, canonical expected declaration type and explicit axiom allowlist before registration. Candidate source/toolchain pins are not observed compile results."
   },
   "registration": {
@@ -64,7 +68,7 @@
     "repository": "randogelist/Testboke",
     "base_branch": "main",
     "proposed_publication_branch": "test/binary-case016-<registration_id>",
-    "branch_policy": "Future test-profile policy: reserve an absent branch at registration; create only after verified storage. Never overwrite, rename on collision or use _unconditional.",
+    "branch_policy": "Reserve an absent branch at registration; create only after verified storage and fresh import. Never overwrite, rename on collision or use _unconditional.",
     "ready_requires": "Every unresolved pin and policy is concrete, authenticated and recorded; exclusive worker and durable handlers are ready. Hashes bind identity but do not authorize requests."
   },
   "compiler_pair": {
@@ -194,85 +198,169 @@
       "id": "F01",
       "inject": "Only one compiler passes, or one receipt is missing/unknown",
       "expect": "Lock OPEN; no packaging or Git branch",
-      "stage": "Before a valid compiler pair exists"
+      "stage": "Before a valid compiler pair exists",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "API state and compiler receipt fixtures",
+        "mocked": true,
+        "checks": 3
+      }
     },
     {
       "id": "F02",
       "inject": "Stale attempt, epoch, source, target type, toolchain or dependency receipt",
       "expect": "Reject evidence; lock OPEN",
-      "stage": "Before lock acceptance"
+      "stage": "Before lock acceptance",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Compiler receipt scope validation fixtures",
+        "mocked": true,
+        "checks": 8
+      }
     },
     {
       "id": "F03",
       "inject": "Lean exits zero but target is absent/wrong or uses sorryAx/unapproved axioms",
       "expect": "Audit FAIL; lock OPEN",
-      "stage": "During target audit, before lock"
+      "stage": "During target audit, before lock",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Actual Netcup negative Lean audit evidence and rebound API receipt fixtures",
+        "mocked": true,
+        "checks": 8
+      }
     },
     {
       "id": "F04",
       "inject": "Mutate or remove a selected binary after lock",
       "expect": "Same lock SNAPPED; packaging BLOCKED; no STORED or Git branch",
-      "stage": "After SNAPPED, before package capture"
+      "stage": "After SNAPPED, before package capture",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Actual isolated durable staging corruption and API rejection",
+        "mocked": true,
+        "checks": 2
+      }
     },
     {
       "id": "F05",
       "inject": "Store unavailable, or API restart after lock before storage",
       "expect": "Same durable outbox resumes; one verified object and lock mapping after recovery",
-      "stage": "After SNAPPED, before verified STORED receipt"
+      "stage": "After SNAPPED, before verified STORED receipt",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Persistent API restart and injected store outage with isolated Git recovery",
+        "mocked": true,
+        "checks": 4
+      }
     },
     {
       "id": "F06",
       "inject": "Stored archive/member corrupted or replaced with another run's artifact",
       "expect": "Readback rejected; no reuse PASS or Git publication",
-      "stage": "After object upload, before verified STORED receipt"
+      "stage": "After object upload, before verified STORED receipt",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Store readback byte corruption transport fixture",
+        "mocked": true,
+        "checks": 2
+      }
     },
     {
       "id": "F07",
       "inject": "Fresh worker has incompatible environment, wrong dependencies, hidden target cache or failed import",
       "expect": "Reuse check fails; lock and stored object retained; publication blocked",
-      "stage": "During fresh import, before publication queue admission"
+      "stage": "During fresh import, before publication queue admission",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Fresh Docker contaminated cache rejection and reuse scope fixtures",
+        "mocked": true,
+        "checks": 5
+      }
     },
     {
       "id": "F08",
       "inject": "Publisher unavailable or GitHub outage",
       "expect": "Package remains STORED; same publication job retries and publishes after recovery",
-      "stage": "After reuse PASS, before successful remote push"
+      "stage": "After reuse PASS, before successful remote push",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Injected publisher outage and actual isolated Git retry",
+        "mocked": true,
+        "checks": 3
+      }
     },
     {
       "id": "F09",
       "inject": "Publisher crash after remote push before API acknowledgement",
       "expect": "Recover exact existing commit/readback; acknowledge once; no extra commit or branch",
-      "stage": "After successful remote push, before API PUBLISHED acknowledgement"
+      "stage": "After successful remote push, before API PUBLISHED acknowledgement",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Actual isolated Git push and crash before API acknowledgement",
+        "mocked": true,
+        "checks": 4
+      }
     },
     {
       "id": "F10",
       "inject": "Existing or racing conflicting destination branch",
       "expect": "BLOCKED; existing ref unchanged; no overwrite or alternate branch",
-      "stage": "After registration reserves an absent branch, before atomic publisher push"
+      "stage": "After registration reserves an absent branch, before atomic publisher push",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Actual isolated bare Git branch collision",
+        "mocked": true,
+        "checks": 3
+      }
     },
     {
       "id": "F11",
       "inject": "Return altered GitHub binary/source/manifest bytes through an isolated transport fault fixture, or make remote readback unavailable",
       "expect": "No PUBLISHED acknowledgement; retain mismatch or pending evidence",
-      "stage": "After remote push, before API PUBLISHED acknowledgement"
+      "stage": "After remote push, before API PUBLISHED acknowledgement",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Actual bare Git fetch with corrupted readback transport fixture",
+        "mocked": true,
+        "checks": 3
+      }
     },
     {
       "id": "F12",
       "inject": "Duplicate requests, callbacks and restarts, including historical STATUS",
       "expect": "Same lock/package/commit; no duplicate side effects or reassigned historical result",
-      "stage": "At pre-lock, post-lock and post-publication replay checkpoints"
+      "stage": "At pre-lock, post-lock and post-publication replay checkpoints",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Actual API persistence and request callback replay with isolated Git",
+        "mocked": true,
+        "checks": 6
+      }
     },
     {
       "id": "F13",
       "inject": "JSON/Docker-only artifact, missing .olean, unsafe archive or over-size package",
       "expect": "Packaging/storage admission rejected for this test",
-      "stage": "During package construction/validation, before verified STORED receipt"
+      "stage": "During package construction/validation, before verified STORED receipt",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Actual package parser and member validation fixtures",
+        "mocked": true,
+        "checks": 6
+      }
     },
     {
       "id": "F14",
       "inject": "DUMMY receipt or arbitrary authenticated client publication claim",
       "expect": "Reject as real compiler/publication evidence; no promotion",
-      "stage": "Before accepting a compiler, package or publication receipt"
+      "stage": "Before accepting a compiler, package or publication receipt",
+      "observed_execution": {
+        "status": "PASS",
+        "scope": "Actual loopback HTTP authorization and dummy receipt rejection",
+        "mocked": true,
+        "checks": 4
+      }
     }
   ],
   "acceptance": {
@@ -297,14 +385,34 @@
       "durable event ordering",
       "each scenario result and obstruction"
     ],
-    "result_now": "NOT_RUN",
-    "real_lean_execution_observed": false,
-    "compiled_binary_observed": false,
-    "github_binary_publication_observed": false,
+    "result_now": "PASS",
+    "real_lean_execution_observed": true,
+    "compiled_binary_observed": true,
+    "github_binary_publication_observed": true,
     "certified_admission": false,
     "eligible_for_supply": false,
     "completion_signal": "TEST02_REAL_BINARY_E2E_PASS; not production SUCCESS_SNAP or unconditional theorem admission"
   },
   "scenario_isolation": "Each fault scenario uses a fresh registration and isolated state/branch; preserve the verified Test01 result and every existing branch. Crash/retry steps within one scenario reuse its same registration, lock and operation identities. Inject corrupt bytes through test transport/output fixtures or disposable scenario objects; never mutate a previously verified GitHub result or shared dependency cache.",
-  "version": "1.0.0"
+  "version": "1.0.1",
+  "last_execution": {
+    "status": "PASS",
+    "report": "../reports/test02-last-e2e.json",
+    "execution_run": "https://github.com/randogelist/workflows-paradise/actions/runs/45749830067",
+    "provider_commit": "410c42874f5190621c570fe61872ce01f97b6afa",
+    "testboke_base_commit": "5672905bf65ae6e1a197a564a4f462dff87ede0c",
+    "result_branch": "https://github.com/randogelist/Testboke/tree/test/binary-case016-e2b788eb-8f07-4827-8720-0215613c8c03",
+    "result_commit": "https://github.com/randogelist/Testboke/commit/64149945ca9bd0d5ec2f0099e89bb2c69daaf427",
+    "registration_id": "e2b788eb-8f07-4827-8720-0215613c8c03",
+    "e2e_checks_passed": 150,
+    "fault_scenarios_passed": 14,
+    "fault_checks_passed": 65,
+    "restart_history_checks_passed": 53,
+    "autonomy_verdict": "ESTABLISHED",
+    "classification": "UNVERIFIED",
+    "certified_admission": false,
+    "eligible_for_supply": false,
+    "scope": "Real Netcup paired compilation, stored binary import and automatic GitHub publication. Fault scenarios use isolated API state, temporary bare Git repositories and explicitly injected transports, with actual negative Lean audit and fresh Docker cache checks.",
+    "fault_scope_note": "PASS covers the implemented scenario and recorded injection layer for each F01-F14 entry, not every alternative failure mechanism listed in its design."
+  }
 }

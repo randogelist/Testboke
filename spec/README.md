@@ -3,11 +3,16 @@
 | Test | Question | State |
 | --- | --- | --- |
 | [TEST01](TEST01-api-flow.md) · [JSON](TEST01-api-flow.json) | Does the Leaner/API conversation reach one lock, storage and automatic GitHub publication? | Verified with simulated compilers. |
-| [TEST02](TEST02-lock-binary-github.md) · [JSON](TEST02-lock-binary-github.json) | Does the locked, genuinely compiled Lean artifact survive storage, fresh import and GitHub publication with exactly the same bytes? | Implemented; Netcup run pending. |
+| [TEST02](TEST02-lock-binary-github.md) · [JSON](TEST02-lock-binary-github.json) | Does the locked, genuinely compiled Lean artifact survive storage, fresh import and GitHub publication with exactly the same bytes? | PASS on Netcup: 150 end-to-end, 65 fault and 53 restart/history checks. |
 
 Test 01 records the existing prototype and its evidence. Test 02 specifies the
 real Lean integration test. Its separate runtime assignment adopts an exact provider
-pin; actual Netcup reports establish deployment and test results.
+pin; the [retained Test02 report](../reports/test02-last-e2e.json) establishes the
+passing execution. Its happy path used real paired Lean compilation, persistent
+storage, fresh binary import and automatic GitHub publication. All fourteen fault
+scenarios retain their explicit isolated or injected scope; they do not claim a
+live GitHub outage. The resulting artifact remains UNVERIFIED and ineligible for
+certified theorem supply.
 
 `success_lock ↔ binary ↔ GitHub` means a verified identity chain across asynchronous
 stages. The publication receipt identifies the stored package; its manifest
