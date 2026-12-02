@@ -3,7 +3,7 @@
   "test_id": "TEST03-SIX-WORKER-SETUP",
   "status": "SETUP_READY",
   "profile": "TEST03_PARALLEL_SETUP_V1",
-  "setup_enabled": true,
+  "setup_enabled": false,
   "execution_enabled": false,
   "provider_repository": "randogelist/workflows-paradise",
   "provider_commit": "a61094b28387b20e820de5f6aafdf566749f81a1",

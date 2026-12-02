@@ -1,5 +1,13 @@
 # Testboke
 
+Use [CI_ROUTING.json](CI_ROUTING.json) for new provider work on WSL-Leaner. The native cache on E: holds generated binaries. GitHub artifact uploads and Netcup dispatch are disabled.
+
+New provider work targets the private WSL2 distribution Leaner on E:. If the runner is unavailable, the work stays pending. Netcup dispatch and fallback are retired. This routing change does not authorize Lean, Lake or kernel execution.
+
+## Historical test profiles
+
+The commands, host assignments and publication descriptions below document the retired test system. Use the local static readers to inspect the retained fixtures and results.
+
 End-to-end test repository for a GPT Leaner: register, submit Lean pieces,
 observe the two compiler states, and let the API publish the completed test
 result automatically.

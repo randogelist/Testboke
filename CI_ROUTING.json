@@ -1,0 +1,23 @@
+{
+  "runner_host": "WSL-Leaner",
+  "windows_volume": "E:",
+  "runner_repository": "randogelist/test",
+  "runner_label": "leaner-e",
+  "cache": "native E: cache for the selected package foundation",
+  "unavailable": "PENDING",
+  "netcup_dispatch": false,
+  "netcup_fallback": false,
+  "github_artifact_uploads": false,
+  "project_dispatch": "NOT_CONFIGURED",
+  "lean_execution": "REQUIRES_SEPARATE_AUTHORIZATION",
+  "scope": "Current provider routing for new work. Historical revisions and receipts retain their original meanings.",
+  "provider_contract": {
+    "pin_files": [
+      "testcase.json",
+      "testcase02.json",
+      "testcase03.json",
+      "testcase03-execution.json"
+    ],
+    "role": "historical test profiles and exact provider pins"
+  }
+}

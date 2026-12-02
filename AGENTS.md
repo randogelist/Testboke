@@ -1,5 +1,7 @@
 # Testboke instructions
 
+Use [CI_ROUTING.json](CI_ROUTING.json) for new provider work on WSL-Leaner. The native cache on E: holds generated binaries. GitHub artifact uploads and Netcup dispatch are disabled.
+
 This repository is the system project's end-to-end test consumer.
 
 - Keep three microgoals in GPT reasoning. Do not require or submit them as metadata
@@ -23,7 +25,7 @@ This repository is the system project's end-to-end test consumer.
   [client/test03_setup.py](client/test03_setup.py). Its recorded status is
   `SETUP_READY`: [retained Netcup evidence](reports/test03-setup.json) establishes
   six ARMED workers and 136 passing readiness/registration checks.
-  Setup allows only RESET_TARGET and STATUS; execution and FEED remain disabled.
+  The retained setup allowed RESET_TARGET and STATUS. Current setup, execution and FEED are disabled.
   Never interpret registration readiness as concurrent proof compilation.
 - `main` contains test definitions and retained evidence. Result branches use
   `test/case016-<registration_id>` for Test01 or
@@ -33,10 +35,7 @@ This repository is the system project's end-to-end test consumer.
   each pinned separately in `testcase03.json`. They contain admission definitions,
   not completed results. Reserved future result names are
   `Test_branches_XX_result_<registration_id>`; setup creates no result publication.
-- All Lean/Lake/kernel execution is restricted to authorized Netcup. Local work
-  is reading, preparation and static validation. This first testcase uses no
-  Lean execution: compiler checks are explicit simulations. Test02 requires genuine
-  Netcup Docker compilation and binary import with its own exact runtime pin.
+- New provider work targets the private WSL2 distribution Leaner on E:. If the runner is unavailable, the work stays pending. Netcup dispatch and fallback are retired. This routing change does not authorize Lean, Lake or kernel execution. Historical Test02 and Test03 assignments retain their recorded source and runtime pins.
 - The end-to-end Leaner clients use only public API registration, FEED and STATUS;
   the Test03 setup client uses registration and STATUS only. These clients
   never access GitHub, root-administration or internal publisher routes and never

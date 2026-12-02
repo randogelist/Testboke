@@ -2,6 +2,7 @@
   "schema": "testboke-testcase-v1",
   "test_id": "TESTBOKE-CASE016-AUTOMATIC-PUBLICATION",
   "status": "DUMMY_E2E_VERIFIED",
+  "execution_enabled": false,
   "provider_repository": "randogelist/workflows-paradise",
   "provider_commit": "ccbb635ad27c331479e8075b837a6300ee32e2f3",
   "profile": "system-joint-dummy-api-v1",
